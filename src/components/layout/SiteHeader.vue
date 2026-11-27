@@ -34,6 +34,10 @@ watch(mobileOpen, (v) => {
 function onResize() { if (window.innerWidth >= 1280 && mobileOpen.value) mobileOpen.value = false }
 
 onMounted(() => {
+  // Bersihkan kunci scroll lama di <body>: bila tertinggal, header sticky (dan tombol menu) tidak menempel saat di-scroll
+  document.body.classList.remove('overflow-hidden')
+  document.body.style.overflow = ''
+  kunciScroll(false)
   window.addEventListener('scroll', onScroll, { passive: true })
   document.addEventListener('keydown', onKey)
   document.addEventListener('click', onDocClick)

@@ -150,7 +150,7 @@ export const faq = [
 ]
 
 // Galeri: 8 foto di situs asli; placeholder dari tangkapan layar sampai foto asli tersedia
-const fotoGaleri = ['/img/foto-spektro.webp', '/img/dok-2.webp', '/img/dok-3.webp', '/img/dok-4.webp', '/img/foto-autoklaf.webp', '/img/dok-1.webp', '/img/foto-aspal.webp', '/img/foto-spektro.webp']
+const fotoGaleri = ['/img/foto-spektro.webp', '/img/dok-2.webp', '/img/dok-3.webp', '/img/dok-4.webp', '/img/foto-autoklaf.webp', '/img/dok-1.webp', '/img/foto-penetrasi-aspal.webp', '/img/foto-spektro.webp']
 export const galeri = fotoGaleri.map((src, i) => ({
   src,
   judul: `Dokumentasi Laboratorium ${i + 1}`,

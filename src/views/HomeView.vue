@@ -49,13 +49,14 @@ const nilai = [
           <span class="absolute -top-7 left-1/2 z-10 grid size-14 -translate-x-1/2 place-items-center rounded-full border-[3px] border-emas-500 bg-white shadow-lembut">
             <img src="/img/logo-ikon.webp" alt="" class="size-9" />
           </span>
-          <div class="relative aspect-[4/5] overflow-hidden rounded-t-[188px] bg-hijau-950">
-            <img src="/img/foto-aspal.webp" alt="Pengujian aspal di UPT Laboratorium Bahan Konstruksi" class="size-full object-cover" />
-            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-hijau-950/95 to-transparent p-5 pt-20">
-              <p class="eyebrow !text-emas-400">Dokumentasi Laboratorium</p>
-              <p class="mt-1 font-display text-xl leading-snug text-white">Pengujian yang teliti, hasil yang dapat dilacak.</p>
-              <p class="mt-1 text-xs text-hijau-100/80">Detail Pengujian Aspal · UPT Laboratorium Bahan Konstruksi</p>
-            </div>
+          <!-- Foto utuh tanpa tertutup teks; aksi penuangan aspal berada di tengah bingkai -->
+          <div class="aspect-square overflow-hidden rounded-t-[188px] bg-hijau-950">
+            <img src="/img/foto-penetrasi-aspal.webp" alt="Petugas menuang aspal ke cawan uji penetrasi di UPT Laboratorium Bahan Konstruksi" width="880" height="880" class="size-full object-cover object-[50%_62%]" />
+          </div>
+          <div class="anyaman rounded-b-[14px] bg-hijau-900 px-5 py-4">
+            <p class="eyebrow !text-emas-400">Dokumentasi Laboratorium</p>
+            <p class="mt-1 font-display text-lg leading-snug text-white sm:text-xl">Pengujian yang teliti, hasil yang dapat dilacak.</p>
+            <p class="mt-1 text-xs text-hijau-100/80">Detail Pengujian Aspal · UPT Laboratorium Bahan Konstruksi</p>
           </div>
         </div>
         <p class="mt-4 text-center">
