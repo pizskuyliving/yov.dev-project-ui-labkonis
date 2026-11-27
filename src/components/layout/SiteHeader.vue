@@ -40,7 +40,7 @@ onBeforeUnmount(() => {
 <template>
   <header class="sticky top-0 z-50" :class="scrolled ? 'shadow-lembut' : ''">
     <div class="relative bg-white">
-      <div class="wrap-lebar flex h-[76px] items-center gap-3 lg:h-[84px] xl:gap-4">
+      <div class="wrap-lebar flex h-[76px] items-center gap-3 lg:h-[84px]">
         <!-- Lencana logo: menggantung dari atas, garis emas, ujung bawah melengkung -->
         <RouterLink
           to="/"
@@ -53,13 +53,13 @@ onBeforeUnmount(() => {
           </span>
         </RouterLink>
 
-        <RouterLink to="/" class="mr-auto shrink-0 leading-tight xl:mr-2" tabindex="-1">
+        <RouterLink to="/" class="mr-auto shrink-0 leading-tight xl:mr-2.5" tabindex="-1">
           <span class="block font-display text-xl text-hijau-900 lg:text-[1.35rem]">LABKONIS</span>
           <span class="hidden whitespace-nowrap text-[0.7rem] font-semibold text-tinta-soft sm:block">Laboratorium Bahan Konstruksi</span>
         </RouterLink>
 
         <!-- Menu utama -->
-        <nav aria-label="Menu utama" class="mr-auto hidden xl:block" data-nav>
+        <nav aria-label="Menu utama" class="hidden min-w-0 flex-1 justify-center xl:flex" data-nav>
           <ul class="flex items-center gap-0.5">
             <li v-for="item in menu" :key="item.label" class="relative" @mouseenter="item.children && enter(item.label)" @mouseleave="item.children && leave()">
               <RouterLink
@@ -100,11 +100,11 @@ onBeforeUnmount(() => {
           </ul>
         </nav>
 
-        <div class="hidden shrink-0 items-center xl:flex">
+        <div class="hidden shrink-0 items-center gap-0.5 xl:flex">
           <a href="/masuk" class="nav-link !normal-case !tracking-normal !text-[0.875rem]" title="Masuk Pemohon"><UserRound :size="18" :stroke-width="2.3" /><span class="hidden 2xl:inline">Masuk Pemohon</span><span class="sr-only 2xl:hidden">Masuk Pemohon</span></a>
           <a href="/login" class="nav-link !normal-case !tracking-normal !text-[0.875rem] !text-tinta-soft" title="Masuk Petugas"><LogIn :size="18" :stroke-width="2.3" /><span class="hidden 2xl:inline">Masuk Petugas</span><span class="sr-only 2xl:hidden">Masuk Petugas</span></a>
         </div>
-        <a href="/ajukan" class="btn btn-emas hidden shrink-0 !px-4 !py-2.5 !text-[0.875rem] sm:inline-flex">Ajukan Pengujian <ArrowRight :size="18" :stroke-width="2.4" /></a>
+        <a href="/ajukan" class="btn btn-emas hidden shrink-0 !px-4 !py-2.5 !text-[0.875rem] sm:inline-flex xl:ml-0">Ajukan Pengujian <ArrowRight :size="18" :stroke-width="2.4" /></a>
         <button
           type="button"
           class="grid size-11 shrink-0 place-items-center rounded-full border-2 border-hijau-900/15 text-hijau-900 xl:hidden"
