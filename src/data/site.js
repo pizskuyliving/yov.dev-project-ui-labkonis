@@ -1,12 +1,13 @@
-// Konten bersama semua laman. Angka dummy dibuat konsisten satu sama lain;
-// ganti dari API ketika UI ini disambungkan ke backend.
+// Konten mengikuti situs LABKONIS asli (teks & tautan). Hanya tampilan yang di-redesign.
 
 export const kontak = {
   alamat: 'Jl. Jend. Sudirman No. 197, Tangkerang Selatan, Pekanbaru',
   telepon: '0811-7672-244',
+  teleponPanjang: '+62 811-7672-244',
   teleponHref: 'tel:+628117672244',
   email: 'lab_pu_riau@yahoo.com',
-  jam: 'Senin – Jumat, 08.00 – 16.00 WIB',
+  jam: 'Senin - Jumat, 08.00 - 16.00 WIB',
+  maps: 'https://www.google.com/maps/search/?api=1&query=Jl.+Jend.+Sudirman+No.+197,+Pekanbaru',
 }
 
 export const menu = [
@@ -22,19 +23,21 @@ export const menu = [
   },
   {
     label: 'Layanan',
-    to: '/layanan/alur',
+    to: '/panduan/alur',
     children: [
-      { label: 'Tarif Layanan', desc: 'Tarif per jenis pengujian', to: '/layanan/tarif' },
-      { label: 'Alur Layanan', desc: 'Tahapan hingga LHU terbit', to: '/layanan/alur' },
+      { label: 'Tarif Layanan', desc: 'Tarif per jenis pengujian', to: '/#tarif' },
+      { label: 'Alur Layanan', desc: 'Tahapan hingga LHP terbit', to: '/panduan/alur' },
     ],
   },
   {
     label: 'Informasi',
     to: '/informasi',
     children: [
-      { label: 'Dokumentasi', desc: 'Kegiatan pengujian dan lapangan', to: '/informasi/dokumentasi' },
-      { label: 'Peraturan & Regulasi', desc: 'Dasar hukum dan tarif', to: '/informasi/regulasi' },
-      { label: 'Aplikasi Android', desc: 'Pantau permohonan dari ponsel', to: '/informasi/android' },
+      { label: 'Pantau Progres', desc: 'Cek progres dengan nomor persetujuan layanan', to: '/pantau' },
+      { label: 'Lacak dengan Kode Akses', desc: 'Buka rincian lengkap permohonan', to: '/akses' },
+      { label: 'Peraturan & Regulasi', desc: 'Pergub dan dasar hukum layanan', to: '/peraturan' },
+      { label: 'Periksa Keaslian Dokumen', desc: 'LHP, tagihan, surat kerja, dan tanda tangan', to: '/verifikasi' },
+      { label: 'Galeri Kegiatan', desc: 'Dokumentasi pengujian dan sampling', to: '/galeri' },
     ],
   },
   { label: 'Kontak', to: '/kontak' },
@@ -44,140 +47,112 @@ export const menu = [
 export const layanan = [
   {
     kode: 'air',
-    nama: 'Air dan Lingkungan',
-    ringkas: 'Udara ambien, kebisingan, emisi, air, limbah cair dan padat, limbah B3, serta kimia tanah dan sedimen.',
-    jenis: 295,
-    contoh: ['Air limbah', 'Udara ambien', 'Kebisingan'],
+    nama: 'Layanan Laboratorium Air dan Lingkungan',
+    ringkas: 'Pengujian untuk Produk/Bahan Uji yaitu udara ambient, kebisingan, emisi sumber tidak bergerak, emisi sumber bergerak, Air, Limbah Cair, Air Laut, Limbah Padat, Limbah B3 dan Kimia Tanah (Tanah dan Sedimen).',
+    jumlah: '295 Jenis Pengujian',
+    profil: '25 produk · 310 jenis pengujian',
   },
   {
     kode: 'tanah',
-    nama: 'Tanah, Agregat dan Aspal',
-    ringkas: 'Tanah, agregat, aspal, campuran beraspal, dan perancangan Design Mix Formula.',
-    jenis: 35,
-    contoh: ['Penetrasi aspal', 'CBR tanah', 'Marshall'],
+    nama: 'Layanan Laboratorium Tanah, Aggregat dan Aspal',
+    ringkas: 'Pengujian untuk produk/bahan uji yaitu tanah, aggregat, aspal, campuran beraspal dan pembuatan Design Mix Formula (DMF).',
+    jumlah: '35 Jenis Pengujian',
+    profil: '4 produk · 42 jenis pengujian',
   },
   {
     kode: 'bangunan',
-    nama: 'Bahan Bangunan',
-    ringkas: 'Agregat campuran beton, beton, baja, bata merah, paving block, semen, dan Design Mix Formula.',
-    jenis: 32,
-    contoh: ['Kuat tekan beton', 'Tarik baja', 'Paving block'],
+    nama: 'Layanan Laboratorium Bahan Bangunan',
+    ringkas: 'Pengujian untuk Produk/Bahan uji yaitu aggregat campuran beton, Beton, Baja, Bata Merah, Paving Block, Semen dan pembuatan Design Mix Formula (DMF).',
+    jumlah: '32 Jenis Pengujian',
+    profil: '7 produk · 31 jenis pengujian',
   },
   {
     kode: 'sampel',
-    nama: 'Pengambilan Sampel Uji',
-    ringkas: 'Petugas mengambil sampel tanah, agregat, aspal, beton, air, limbah, udara, dan emisi langsung di lokasi.',
-    jenis: 19,
-    contoh: ['Sampel air sungai', 'Core beton', 'Emisi cerobong'],
+    nama: 'Layanan Pengambilan Sampel Uji',
+    ringkas: 'Pengambilan sampel uji untuk Produk/Bahan Uji yaitu Tanah, Aggregat, Campuran Beraspal, Beton, Air, Limbah Cair, Udara Ambient, Emisi Sumber Bergerak dan Emisi Tidak Bergerak.',
+    jumlah: '19 Pengambilan Sampel',
+    profil: '19 produk · 0 jenis pengujian',
   },
 ]
 
-export const statistik = {
-  jenisPengujian: 381, // 295 + 35 + 32 + 19
-  parameter: 905,
-  produkLayanan: 55,
-  dokumentasi: 48,
-}
+// Urutan di footer & laman profil mengikuti situs asli
+export const layananFooter = ['air', 'bangunan', 'sampel', 'tanah']
 
 export const akreditasi = [
   {
     kode: 'kan',
+    label: 'Akreditasi KAN',
     lembaga: 'Komite Akreditasi Nasional',
     judul: 'Sertifikat Akreditasi KAN',
     nomor: 'LP-750-IDN',
     logo: '/img/logo-kan.webp',
-    ket: 'Laboratorium penguji sesuai SNI ISO/IEC 17025.',
   },
   {
     kode: 'klhk',
+    label: 'Registrasi KLHK',
     lembaga: 'Kementerian Lingkungan Hidup dan Kehutanan RI',
     judul: 'Registrasi Laboratorium Lingkungan',
     nomor: '00131/LPJ/LABLING-1/LRK/KLHK',
     logo: '/img/logo-klhk.webp',
-    ket: 'Teregistrasi untuk pengujian parameter lingkungan.',
   },
 ]
 
-/* ---------- Alur layanan: 9 tahap, 4 babak ---------- */
-export const babak = [
-  { no: 1, nama: 'Pengajuan', tahap: [1, 2, 3, 4], teks: 'Pemohon mengisi formulir, petugas mengkaji permintaan, pemohon menyetujui penawaran, lalu membayar.' },
-  { no: 2, nama: 'Sampel', tahap: ['A', 'B'], teks: 'Sampel diambil petugas di lokasi (Jalur A) atau diantar sendiri oleh pemohon ke laboratorium (Jalur B).' },
-  { no: 3, nama: 'Pengujian', tahap: [5, 6], teks: 'Sampel diperiksa, diberi kode, lalu diuji sesuai metode SNI untuk tiap parameter.' },
-  { no: 4, nama: 'Hasil uji', tahap: [7, 8, 9], teks: 'Laporan Hasil Uji disahkan Kepala UPT, diserahkan ke pemohon, dan pemohon mengisi survei kepuasan.' },
-]
-
+/* ---------- Alur layanan: 9 tahap + 2 jalur sampel ---------- */
 export const tahap = [
-  {
-    no: 1, babak: 1, oleh: 'pemohon', ikon: 'FileText',
-    judul: 'Pengajuan permohonan',
-    poin: ['Pemohon mengisi data permohonan layanan.', 'Mengunggah surat permohonan dan dokumen pendukung (jika diperlukan).'],
-  },
-  {
-    no: 2, babak: 1, oleh: 'petugas', ikon: 'ClipboardCheck',
-    judul: 'Kaji ulang permintaan',
-    poin: ['Memeriksa kesiapan personel, peralatan, dan bahan/reagen.', 'Menetapkan parameter pengujian dan estimasi biaya.'],
-  },
-  {
-    no: 3, babak: 1, oleh: 'pemohon', ikon: 'FileCheck',
-    judul: 'Persetujuan layanan',
-    poin: ['Petugas menyampaikan hasil kaji ulang.', 'Pemohon menyetujui jenis layanan, parameter, biaya, dan jadwal.'],
-  },
-  {
-    no: 4, babak: 1, oleh: 'pemohon', ikon: 'CreditCard',
-    judul: 'Pembayaran',
-    poin: ['Lunas sebelum sampel diterima (standar).', 'Penundaan pembayaran hanya untuk kondisi khusus — lihat ketentuan di bawah.'],
-  },
-  {
-    no: 5, babak: 3, oleh: 'petugas', ikon: 'PackageCheck',
-    judul: 'Penerimaan sampel',
-    poin: ['Memeriksa jumlah, kemasan, label, dan kelengkapan sampel.', 'Memberi kode sampel dan bukti penerimaan.'],
-  },
-  {
-    no: 6, babak: 3, oleh: 'petugas', ikon: 'FlaskConical',
-    judul: 'Pengujian laboratorium',
-    poin: ['Pengujian sesuai metode/SNI yang disepakati.', 'Pencatatan dan pengendalian mutu pengujian.'],
-  },
-  {
-    no: 7, babak: 4, oleh: 'petugas', ikon: 'FileSignature',
-    judul: 'Pembuatan dan pengesahan LHU',
-    poin: ['Menyusun Laporan Hasil Uji.', 'Pemeriksaan dan pengesahan oleh Kepala UPT.'],
-  },
-  {
-    no: 8, babak: 4, oleh: 'petugas', ikon: 'Download',
-    judul: 'Penyerahan LHU',
-    poin: ['LHU diserahkan lewat tautan unduh atau dicetak.', 'Untuk penundaan pembayaran, LHU diserahkan setelah piutang lunas.'],
-  },
-  {
-    no: 9, babak: 4, oleh: 'pemohon', ikon: 'Star',
-    judul: 'Survei kepuasan',
-    poin: ['Pemohon menilai kualitas pelayanan laboratorium.'],
-  },
+  { no: 1, oleh: 'pemohon', ikon: 'FileText', judul: 'Pengajuan Permohonan',
+    poin: ['Pemohon mengisi data permohonan layanan.', 'Mengunggah surat permohonan dan dokumen pendukung (jika diperlukan).'] },
+  { no: 2, oleh: 'petugas', ikon: 'ClipboardCheck', judul: 'Kaji Ulang Permintaan',
+    poin: ['Pemeriksaan ketersediaan dan kemampuan layanan, meliputi: Personel, Peralatan, Bahan/Reagen.', 'Penetapan parameter pengujian dan estimasi biaya.'] },
+  { no: 3, oleh: 'pemohon', ikon: 'FileCheck', judul: 'Persetujuan Layanan',
+    poin: ['Penyampaian hasil kaji ulang kepada pemohon.', 'Persetujuan layanan oleh pemohon: jenis layanan, parameter, biaya, dan jadwal.'] },
+  { no: 4, oleh: 'pemohon', ikon: 'CreditCard', judul: 'Pembayaran',
+    poin: ['Pemohon melakukan pembayaran sesuai ketentuan.'],
+    opsi: [
+      { judul: 'Pembayaran Lunas (Standar)', teks: 'Dilakukan sebelum penerimaan sampel.' },
+      { judul: 'Penundaan Pembayaran (Kondisi Khusus)', teks: 'Instansi pemerintah dengan kebutuhan penyelesaian administrasi (SPJ), atau mitra kerja sama dengan MoU/PKS.', khusus: true },
+    ] },
+  { no: 5, oleh: 'petugas', ikon: 'PackageCheck', judul: 'Penerimaan Sampel',
+    poin: ['Pemeriksaan kondisi sampel: jumlah, kemasan, label, dan kelengkapan informasi.', 'Pencatatan dan pemberian kode sampel.', 'Penerbitan bukti penerimaan sampel.'] },
+  { no: 6, oleh: 'petugas', ikon: 'FlaskConical', judul: 'Pengujian Laboratorium',
+    poin: ['Pelaksanaan pengujian sesuai metode/SNI yang disepakati.', 'Pencatatan dan pengendalian mutu pengujian.'] },
+  { no: 7, oleh: 'petugas', ikon: 'FileSignature', judul: 'Pembuatan dan Pengesahan LHU',
+    poin: ['Penyusunan laporan hasil uji (LHU).', 'Pemeriksaan dan pengesahan laporan oleh Kepala UPT.'] },
+  { no: 8, oleh: 'petugas', ikon: 'Download', judul: 'Penyerahan Laporan Hasil Uji',
+    poin: ['Penyerahan LHU kepada pemohon.', 'Melalui sistem (tautan unduh) atau sesuai kesepakatan (cetak).'],
+    catatan: 'Untuk layanan dengan penundaan pembayaran, LHU diserahkan setelah pelunasan piutang.' },
+  { no: 9, oleh: 'pemohon', ikon: 'Star', judul: 'Survei Kepuasan Pelanggan',
+    poin: ['Pemohon memberikan penilaian terhadap kualitas pelayanan laboratorium.'] },
 ]
 
 export const jalur = [
-  { kode: 'A', judul: 'Diambil petugas', poin: ['Petugas laboratorium mengambil sampel di lokasi sesuai permintaan.', 'Dibuat Berita Acara Pengambilan Sampel.'] },
-  { kode: 'B', judul: 'Diantar pemohon', poin: ['Pemohon membawa sampel langsung ke laboratorium.', 'Disertai informasi sampel: nama, titik lokasi, dan tanggal pengambilan.'] },
+  { kode: 'A', judul: 'Pengambilan Sampel oleh Laboratorium', poin: ['Sampel diambil petugas laboratorium sesuai permintaan.', 'Dibuat Berita Acara Pengambilan Sampel.'] },
+  { kode: 'B', judul: 'Penyerahan Sampel oleh Pemohon', poin: ['Sampel diserahkan langsung oleh pemohon ke laboratorium.', 'Disertai informasi sampel: nama, titik/lokasi, tanggal pengambilan, dan lainnya.'] },
+]
+
+export const keteranganJalur = [
+  { kode: 'A', teks: 'layanan dengan pengambilan sampel oleh laboratorium (jika dipilih pemohon).' },
+  { kode: 'B', teks: 'layanan tanpa pengambilan sampel (sampel diserahkan langsung oleh pemohon).' },
 ]
 
 export const ketentuanTunda = [
   'Diajukan dengan alasan yang jelas.',
-  'Disetujui pejabat berwenang (misalnya Kasubbag TU).',
+  'Memperoleh persetujuan pejabat berwenang (mis. Kasubbag TU).',
   'Dicatat sebagai piutang.',
-  'Dilunasi sesuai batas waktu ketentuan BLUD/SOP.',
+  'Wajib dilunasi sesuai batas waktu berdasarkan ketentuan BLUD/SOP.',
 ]
 
 export const faq = [
-  { q: 'Apakah harus punya akun untuk mengajukan?', a: 'Ya. Masuk dengan akun Google, lalu isi formulir. Kode akses dan riwayat permohonan tersimpan di akun Anda dan dikirim ke email.' },
-  { q: 'Bagaimana cara memantau permohonan?', a: 'Buka menu Pantau Progres dan masukkan kode permohonan. Status setiap tahap tampil di sana, dari kaji ulang sampai LHU terbit.' },
-  { q: 'Berapa lama pengujian?', a: 'Tergantung jenis dan jumlah parameter. Estimasi waktu dicantumkan pada hasil kaji ulang sebelum Anda menyetujui layanan.' },
-  { q: 'Bagaimana pembayaran dilakukan?', a: 'Pembayaran dilunasi sebelum sampel diterima. Instansi pemerintah atau mitra ber-MoU dapat mengajukan penundaan pembayaran.' },
-  { q: 'Apakah sampel bisa diambil petugas?', a: 'Bisa. Pilih Jalur A saat mengajukan, dan petugas pengambil sampel akan datang ke lokasi dengan Berita Acara Pengambilan Sampel.' },
+  { q: 'Apakah harus punya akun untuk mengajukan?', a: 'Ya. Pengajuan baru memerlukan akun Google. Akun dipakai untuk mengirim kode akses dan menghubungkan riwayat permohonan.' },
+  { q: 'Bagaimana cara memantau permohonan?', a: 'Gunakan nomor persetujuan layanan (NPL) pada halaman Pantau Progres. Untuk rincian lengkap, buka permohonan dengan nomor permohonan dan kode akses dari email Anda.' },
+  { q: 'Berapa lama pengujian?', a: 'Durasi bergantung pada jenis parameter dan antrean laboratorium. Perkiraan waktu tampil pada detail layanan.' },
+  { q: 'Bagaimana pembayaran?', a: 'Tagihan terbit setelah Persetujuan Layanan. Pembayaran dilakukan melalui transfer dan bukti diunggah ke sistem.' },
+  { q: 'Apakah sampel bisa diambil petugas?', a: 'Bisa, untuk layanan yang memerlukan pengambilan di lokasi. Jadwal dan petugas akan diatur oleh Koordinator Teknis.' },
 ]
 
-export const galeri = [
-  { src: '/img/foto-spektro.webp', judul: 'Analisis spektrofotometri', ket: 'Pengujian parameter kimia air di laboratorium lingkungan.' },
-  { src: '/img/foto-aspal.webp', judul: 'Uji penetrasi aspal', ket: 'Laboratorium tanah, agregat, dan aspal.' },
-  { src: '/img/foto-autoklaf.webp', judul: 'Sterilisasi peralatan', ket: 'Persiapan alat sebelum pengujian mikrobiologi.' },
-  { src: '/img/dok-3.webp', judul: 'Pengamatan mikroskop', ket: 'Analisis sampel oleh analis laboratorium.' },
-  { src: '/img/dok-4.webp', judul: 'Pengolahan data uji', ket: 'Pencatatan hasil sebelum penyusunan LHU.' },
-]
+// Galeri: 8 foto di situs asli; placeholder dari tangkapan layar sampai foto asli tersedia
+const fotoGaleri = ['/img/foto-spektro.webp', '/img/dok-2.webp', '/img/dok-3.webp', '/img/dok-4.webp', '/img/foto-autoklaf.webp', '/img/dok-1.webp', '/img/foto-aspal.webp', '/img/foto-spektro.webp']
+export const galeri = fotoGaleri.map((src, i) => ({
+  src,
+  judul: `Dokumentasi Laboratorium ${i + 1}`,
+  ket: 'Dokumentasi kegiatan pengujian dan pelayanan laboratorium.',
+}))

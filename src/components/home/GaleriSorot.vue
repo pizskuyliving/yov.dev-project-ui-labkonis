@@ -1,43 +1,57 @@
 <script setup>
 import { ref, computed } from 'vue'
-import { ChevronLeft, ChevronRight } from 'lucide-vue-next'
+import { ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-vue-next'
 import { galeri } from '@/data/site'
 
 const aktif = ref(0)
 const item = computed(() => galeri[aktif.value])
+// tiga kartu yang tampil di samping foto utama, dimulai dari foto aktif
+const kartu = computed(() => [0, 1, 2].map((d) => (aktif.value + d) % galeri.length))
 const geser = (d) => (aktif.value = (aktif.value + d + galeri.length) % galeri.length)
+const dua = (n) => String(n).padStart(2, '0')
 </script>
 
 <template>
-  <div class="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
-    <figure class="relative aspect-[16/10] overflow-hidden rounded-[28px] bg-hijau-950">
+  <div class="grid gap-5 lg:grid-cols-[1.15fr_1fr]">
+    <figure class="relative aspect-[4/3] overflow-hidden rounded-[24px] bg-hijau-950 lg:aspect-auto lg:min-h-[400px]">
       <Transition name="fade" mode="out-in">
-        <img :key="item.src" :src="item.src" :alt="item.judul" class="size-full object-cover" />
+        <img :key="aktif" :src="item.src" :alt="item.judul" class="absolute inset-0 size-full object-cover" />
       </Transition>
       <div class="absolute inset-0 bg-gradient-to-t from-hijau-950/90 via-hijau-950/10 to-transparent" />
-      <figcaption class="absolute inset-x-0 bottom-0 p-6 md:p-8">
-        <p class="font-display text-2xl text-white md:text-3xl">{{ item.judul }}</p>
-        <p class="mt-1 text-hijau-100/85">{{ item.ket }}</p>
+      <figcaption class="absolute inset-x-0 bottom-0 p-5 md:p-7">
+        <p class="eyebrow !text-emas-400">Dokumentasi Laboratorium</p>
+        <p class="mt-1 font-display text-2xl text-white md:text-3xl">{{ item.judul }}</p>
+        <p class="mt-1 text-sm text-hijau-100/85">{{ item.ket }}</p>
       </figcaption>
     </figure>
 
     <div class="flex flex-col">
-      <ol class="grid grow gap-2" aria-label="Pilih foto">
-        <li v-for="(g, i) in galeri" :key="g.src">
+      <ul class="grid grow grid-cols-3 gap-3">
+        <li v-for="(idx, n) in kartu" :key="idx">
           <button
             type="button"
-            class="flex w-full items-center gap-4 rounded-2xl border p-2 pr-4 text-left transition-colors"
-            :class="i === aktif ? 'border-emas-500 bg-emas-100/60' : 'border-garis bg-white hover:border-emas-500/60'"
-            :aria-current="i === aktif"
-            @click="aktif = i"
+            class="flex h-full w-full flex-col rounded-[20px] border p-3 text-left transition-colors sm:p-4"
+            :class="n === 0 ? 'border-hijau-800 bg-hijau-800 text-white' : 'border-garis bg-white hover:border-hijau-700'"
+            :aria-current="n === 0"
+            @click="aktif = idx"
           >
-            <img :src="g.src" alt="" class="h-14 w-20 shrink-0 rounded-xl object-cover" />
-            <span class="font-bold leading-snug" :class="i === aktif ? 'text-hijau-900' : 'text-tinta'">{{ g.judul }}</span>
+            <span class="eyebrow !text-[0.62rem] !tracking-[0.1em]" :class="n === 0 ? '!text-emas-400' : ''">{{ n === 0 ? 'Sedang ditampilkan' : 'Dokumentasi' }}</span>
+            <span class="mt-2 font-extrabold leading-snug" :class="n === 0 ? 'text-white' : 'text-hijau-950'">{{ galeri[idx].judul }}</span>
+            <span class="mt-2 hidden grow text-sm sm:block" :class="n === 0 ? 'text-hijau-100/85' : 'text-tinta-muted'">{{ galeri[idx].ket }}</span>
+            <span class="mt-4 flex items-center justify-between text-[0.65rem] font-bold uppercase tracking-[0.1em]" :class="n === 0 ? 'text-hijau-100' : 'text-tinta-muted'">
+              <span class="hidden sm:inline">{{ n === 0 ? 'Foto utama' : 'Tampilkan' }}</span>
+              <span class="grid size-7 place-items-center rounded-full border" :class="n === 0 ? 'border-white/40' : 'border-garis'"><ArrowUpRight :size="14" /></span>
+            </span>
           </button>
         </li>
-      </ol>
+      </ul>
       <div class="mt-4 flex items-center justify-between">
-        <p class="text-sm text-tinta-muted">Foto {{ aktif + 1 }} dari {{ galeri.length }}</p>
+        <p class="flex items-center gap-3 text-sm text-tinta-muted">
+          <span class="font-bold text-hijau-900">{{ dua(aktif + 1) }}</span>
+          <span class="h-px w-8 bg-garis" aria-hidden="true" />
+          <span>{{ dua(galeri.length) }}</span>
+          <span class="hidden sm:inline">· Geser foto untuk melihat lainnya</span>
+        </p>
         <div class="flex gap-2">
           <button type="button" class="grid size-11 place-items-center rounded-full border-2 border-hijau-900/15 hover:border-hijau-900/40" aria-label="Foto sebelumnya" @click="geser(-1)"><ChevronLeft :size="20" /></button>
           <button type="button" class="grid size-11 place-items-center rounded-full border-2 border-hijau-900/15 hover:border-hijau-900/40" aria-label="Foto berikutnya" @click="geser(1)"><ChevronRight :size="20" /></button>

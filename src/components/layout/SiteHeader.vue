@@ -12,7 +12,7 @@ let closeTimer = null
 
 function isActive(item) {
   if (item.to === '/') return route.path === '/'
-  return route.path.startsWith(item.to) || item.children?.some((c) => route.path === c.to.split('#')[0])
+  return route.path.startsWith(item.to) || item.children?.some((c) => { const p = c.to.split('#')[0]; return p !== '/' && route.path === p })
 }
 function enter(label) { clearTimeout(closeTimer); open.value = label }
 function leave() { closeTimer = setTimeout(() => (open.value = null), 140) }
@@ -40,30 +40,27 @@ onBeforeUnmount(() => {
 <template>
   <header class="sticky top-0 z-50" :class="scrolled ? 'shadow-lembut' : ''">
     <div class="relative bg-white">
-      <div class="wrap flex h-[76px] items-center gap-6 lg:h-[84px]">
+      <div class="wrap-lebar flex h-[76px] items-center gap-3 lg:h-[84px] xl:gap-4">
         <!-- Lencana logo: menggantung dari atas, garis emas, ujung bawah melengkung -->
         <RouterLink
           to="/"
-          class="lencana group relative z-10 -mt-10 flex shrink-0 flex-col items-center self-start rounded-b-[999px] border-x-[3px] border-b-[3px] border-emas-500 bg-hijau-900 px-3 pb-4 pt-12 transition-[padding] duration-300 lg:pt-[52px]"
+          class="lencana group relative z-10 -mt-10 flex shrink-0 flex-col items-center self-start rounded-b-[999px] border-x-[3px] border-b-[3px] border-emas-500 bg-hijau-900 px-2.5 pb-3.5 pt-11 transition-[padding] duration-300 lg:px-3 lg:pb-4 lg:pt-[52px]"
           :class="scrolled ? 'pb-3' : ''"
           aria-label="LABKONIS — ke beranda"
         >
           <span class="block rounded-[18px] bg-white p-1 shadow-lembut ring-2 ring-emas-400/60">
-            <img src="/img/logo-ikon.webp" alt="" width="64" height="64" class="size-14 lg:size-16" />
+            <img src="/img/logo-ikon.webp" alt="" width="64" height="64" class="size-12 lg:size-16" />
           </span>
         </RouterLink>
 
-        <div class="mr-auto hidden leading-tight sm:block xl:mr-2">
-          <p class="font-display text-[1.35rem] text-hijau-900">LABKONIS</p>
-          <p class="text-[0.72rem] font-semibold text-tinta-soft">Laboratorium Bahan Konstruksi</p>
-        </div>
-        <div class="mr-auto sm:hidden">
-          <p class="font-display text-xl text-hijau-900">LABKONIS</p>
-        </div>
+        <RouterLink to="/" class="mr-auto shrink-0 leading-tight xl:mr-2" tabindex="-1">
+          <span class="block font-display text-xl text-hijau-900 lg:text-[1.35rem]">LABKONIS</span>
+          <span class="hidden whitespace-nowrap text-[0.7rem] font-semibold text-tinta-soft sm:block">Laboratorium Bahan Konstruksi</span>
+        </RouterLink>
 
         <!-- Menu utama -->
         <nav aria-label="Menu utama" class="mr-auto hidden xl:block" data-nav>
-          <ul class="flex items-center gap-1">
+          <ul class="flex items-center gap-0.5">
             <li v-for="item in menu" :key="item.label" class="relative" @mouseenter="item.children && enter(item.label)" @mouseleave="item.children && leave()">
               <RouterLink
                 v-if="!item.children"
@@ -103,15 +100,14 @@ onBeforeUnmount(() => {
           </ul>
         </nav>
 
-        <div class="hidden items-center gap-1 lg:flex">
-          <a href="#" class="nav-link !normal-case !tracking-normal"><UserRound :size="18" :stroke-width="2.2" /> Masuk pemohon</a>
-          <a href="#" class="nav-link !normal-case !tracking-normal !text-tinta-soft"><LogIn :size="18" :stroke-width="2.2" /> Petugas</a>
+        <div class="hidden shrink-0 items-center xl:flex">
+          <a href="/masuk" class="nav-link !normal-case !tracking-normal" title="Masuk Pemohon"><UserRound :size="18" :stroke-width="2.3" /><span class="hidden min-[1500px]:inline">Masuk Pemohon</span><span class="sr-only min-[1500px]:hidden">Masuk Pemohon</span></a>
+          <a href="/login" class="nav-link !normal-case !tracking-normal !text-tinta-soft" title="Masuk Petugas"><LogIn :size="18" :stroke-width="2.3" /><span class="hidden min-[1500px]:inline">Masuk Petugas</span><span class="sr-only min-[1500px]:hidden">Masuk Petugas</span></a>
         </div>
-        <a href="#" class="btn btn-emas hidden !py-2.5 md:inline-flex">Ajukan pengujian <ArrowRight :size="18" :stroke-width="2.4" /></a>
-
+        <a href="/ajukan" class="btn btn-emas hidden shrink-0 !px-4 !py-2.5 sm:inline-flex">Ajukan Pengujian <ArrowRight :size="18" :stroke-width="2.4" /></a>
         <button
           type="button"
-          class="grid size-11 place-items-center rounded-full border-2 border-hijau-900/15 text-hijau-900 xl:hidden"
+          class="grid size-11 shrink-0 place-items-center rounded-full border-2 border-hijau-900/15 text-hijau-900 xl:hidden"
           :aria-expanded="mobileOpen"
           aria-controls="menu-ponsel"
           :aria-label="mobileOpen ? 'Tutup menu' : 'Buka menu'"
@@ -126,7 +122,7 @@ onBeforeUnmount(() => {
     <!-- Menu ponsel -->
     <Transition name="drawer">
       <div v-if="mobileOpen" id="menu-ponsel" class="absolute inset-x-0 top-full h-[calc(100dvh-90px)] overflow-y-auto border-t border-garis bg-white xl:hidden">
-        <nav aria-label="Menu ponsel" class="wrap py-6">
+        <nav aria-label="Menu ponsel" class="wrap-lebar py-6">
           <ul class="divide-y divide-garis">
             <li v-for="item in menu" :key="item.label" class="py-1">
               <RouterLink v-if="!item.children" :to="item.to" class="block py-3 text-lg font-extrabold uppercase tracking-wide text-hijau-900">{{ item.label }}</RouterLink>
@@ -146,9 +142,9 @@ onBeforeUnmount(() => {
             </li>
           </ul>
           <div class="mt-6 grid gap-3">
-            <a href="#" class="btn btn-emas">Ajukan pengujian <ArrowRight :size="18" /></a>
-            <a href="#" class="btn btn-garis"><UserRound :size="18" /> Masuk pemohon</a>
-            <a href="#" class="btn btn-garis"><LogIn :size="18" /> Masuk petugas</a>
+            <a href="/ajukan" class="btn btn-emas">Ajukan Pengujian <ArrowRight :size="18" /></a>
+            <a href="/masuk" class="btn btn-garis"><UserRound :size="18" /> Masuk Pemohon</a>
+            <a href="/login" class="btn btn-garis"><LogIn :size="18" /> Masuk Petugas</a>
           </div>
         </nav>
       </div>
@@ -160,7 +156,7 @@ onBeforeUnmount(() => {
 @reference "../../style.css";
 
 .nav-link {
-  @apply inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-[0.95rem] font-extrabold uppercase tracking-[0.03em] text-hijau-900 transition-colors hover:bg-hijau-50;
+  @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-2 text-[0.88rem] font-extrabold uppercase tracking-[0.02em] text-hijau-900 transition-colors hover:bg-hijau-50 min-[1400px]:px-3 min-[1400px]:text-[0.95rem];
 }
 .nav-link.is-active,
 .nav-link.is-open {

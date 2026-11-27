@@ -1,130 +1,156 @@
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue'
-import { ArrowRight, Search, ShieldCheck, Award, MapPin, Quote, Image as ImageIcon } from 'lucide-vue-next'
+import { ArrowRight, Search, ShieldCheck, Leaf, MapPin, Quote, ImageIcon, ChevronRight, ArrowUpRight, UserRound, Landmark } from 'lucide-vue-next'
 import PageHero from '@/components/ui/PageHero.vue'
-import SectionHead from '@/components/ui/SectionHead.vue'
-import { statistik, akreditasi, layanan, galeri, kontak } from '@/data/site'
-import { subnav, sambutan, tugas, fungsi, amantu, seksi, operasional, sejarah } from '@/data/profil'
+import AppIcon from '@/components/ui/AppIcon.vue'
+import { akreditasi, layanan, layananFooter, galeri, kontak } from '@/data/site'
+import {
+  tautanProfil, tautanLayananLain, sambutan, ringkasan, sekilasAngka,
+  tugas, fungsi, amantu, seksi, operasional, sejarah,
+} from '@/data/profil'
 
-/* Subnav yang menandai bagian yang sedang dibaca */
-const aktif = ref(subnav[0].id)
-const navEl = ref(null)
-let observer = null
-
-onMounted(() => {
-  observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          aktif.value = e.target.id
-          navEl.value?.querySelector(`[data-id="${e.target.id}"]`)?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' })
-        }
-      })
-    },
-    { rootMargin: '-45% 0px -50% 0px' },
-  )
-  subnav.forEach((s) => { const el = document.getElementById(s.id); if (el) observer.observe(el) })
-})
-onBeforeUnmount(() => observer?.disconnect())
+const daftarLayanan = layananFooter.map((k) => layanan.find((l) => l.kode === k))
+const dua = (n) => String(n).padStart(2, '0')
 </script>
 
 <template>
   <PageHero
+    dark
+    eyebrow="Profil Laboratorium"
     title="UPT Laboratorium Bahan Konstruksi"
     lead="Badan Layanan Umum Daerah pada Dinas Pekerjaan Umum, Penataan Ruang, Perumahan, Kawasan Permukiman dan Pertanahan Provinsi Riau."
     :crumbs="[{ label: 'Profil' }]"
   >
-    <template #actions>
-      <a href="#" class="btn btn-hijau">Ajukan pengujian <ArrowRight :size="18" /></a>
-    </template>
-    <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-tinta-soft">
-      <li class="flex items-center gap-2"><ShieldCheck :size="18" class="text-hijau-700" /> Terakreditasi KAN LP-750-IDN</li>
-      <li class="flex items-center gap-2"><Award :size="18" class="text-hijau-700" /> Laboratorium Lingkungan KLHK</li>
-      <li class="flex items-center gap-2"><MapPin :size="18" class="text-hijau-700" /> {{ kontak.alamat }}</li>
+    <ul class="mt-7 flex flex-wrap gap-2.5 text-[0.8rem] font-bold">
+      <li class="flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-2"><ShieldCheck :size="16" class="text-emas-400" /> Terakreditasi KAN LP-750-IDN</li>
+      <li class="flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-2"><Leaf :size="16" class="text-emas-400" /> Laboratorium Lingkungan KLHK</li>
+      <li><a :href="kontak.maps" target="_blank" rel="noopener" class="flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-2 hover:bg-white/20"><MapPin :size="16" class="text-emas-400" /> {{ kontak.alamat }}</a></li>
     </ul>
   </PageHero>
 
-  <!-- Subnav lengket -->
-  <nav ref="navEl" aria-label="Bagian laman profil" class="sticky top-[90px] z-30 lg:top-[98px] border-b border-garis bg-white/95 backdrop-blur">
-    <ul class="wrap flex gap-1 overflow-x-auto py-2 [scrollbar-width:none]">
-      <li v-for="s in subnav" :key="s.id" :data-id="s.id">
-        <a
-          :href="`#${s.id}`"
-          class="block whitespace-nowrap rounded-full px-4 py-2 text-sm font-bold transition-colors"
-          :class="aktif === s.id ? 'bg-hijau-900 text-white' : 'text-tinta-soft hover:bg-hijau-50 hover:text-hijau-900'"
-          :aria-current="aktif === s.id ? 'location' : undefined"
-        >{{ s.label }}</a>
-      </li>
-    </ul>
-  </nav>
+  <!-- Navigasi profil & layanan -->
+  <section class="bg-gading py-10 md:py-14">
+    <div class="wrap grid gap-8 lg:grid-cols-[1fr_1fr_1fr] lg:gap-10">
+      <div class="anyaman relative flex flex-col overflow-hidden rounded-[24px] bg-hijau-900 p-6 text-white md:p-7">
+        <img src="/img/logo-ikon.webp" alt="" class="size-12 rounded-xl bg-white p-0.5" />
+        <h2 class="mt-5 font-display text-2xl">Lebih dekat dengan LaBaKon</h2>
+        <p class="mt-2 grow text-[0.95rem] text-hijau-100/85">Kenali unit layanan, nilai kerja, struktur organisasi dan susunan operasional, serta perjalanan laboratorium bahan konstruksi Provinsi Riau.</p>
+        <div class="mt-8 grid gap-2.5">
+          <a href="/ajukan" class="btn btn-emas">Ajukan Pengujian <ArrowRight :size="18" /></a>
+          <a href="/galeri" class="btn btn-garis-terang"><ImageIcon :size="18" /> Lihat dokumentasi</a>
+        </div>
+      </div>
+
+      <nav aria-labelledby="nav-profil">
+        <h2 id="nav-profil" class="eyebrow">Profil</h2>
+        <ul class="mt-3 divide-y divide-garis border-y border-garis">
+          <li v-for="t in tautanProfil" :key="t.id">
+            <a :href="`#${t.id}`" class="flex items-center justify-between gap-4 py-3 font-semibold text-hijau-950 hover:text-hijau-700">{{ t.label }} <ChevronRight :size="18" class="shrink-0 text-tinta-muted" /></a>
+          </li>
+        </ul>
+      </nav>
+
+      <nav aria-labelledby="nav-layanan">
+        <h2 id="nav-layanan" class="eyebrow">Layanan</h2>
+        <ul class="mt-3 divide-y divide-garis border-y border-garis">
+          <li v-for="l in daftarLayanan" :key="l.kode">
+            <a href="/#layanan" class="flex items-center justify-between gap-4 py-3 hover:text-hijau-700">
+              <span><span class="block font-semibold text-hijau-950">{{ l.nama }}</span><span class="block text-sm text-tinta-muted">{{ l.profil }}</span></span>
+              <ChevronRight :size="18" class="shrink-0 text-tinta-muted" />
+            </a>
+          </li>
+          <li v-for="t in tautanLayananLain" :key="t.label">
+            <RouterLink :to="t.to" class="flex items-center justify-between gap-4 py-3 font-semibold text-hijau-950 hover:text-hijau-700">{{ t.label }} <ArrowUpRight :size="18" class="shrink-0 text-tinta-muted" /></RouterLink>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </section>
 
   <!-- Sambutan -->
-  <section id="sambutan" class="scroll-mt-40 py-20 lg:py-24">
-    <div class="wrap grid gap-12 lg:grid-cols-[320px_1fr]">
-      <aside>
-        <div class="relative rounded-t-[160px] border-[3px] border-emas-500 bg-gading p-3">
-          <div class="grid aspect-[4/5] place-items-center rounded-t-[148px] bg-hijau-900">
-            <span class="font-display text-7xl text-emas-400" aria-hidden="true">Z</span>
-            <span class="sr-only">Foto Kepala Dinas belum tersedia</span>
+  <section id="sambutan" class="seksi scroll-mt-28">
+    <div class="wrap grid gap-10 lg:grid-cols-[300px_1fr] lg:gap-14">
+      <aside class="mx-auto w-full max-w-[300px]">
+        <div class="relative rounded-t-[150px] border-[3px] border-emas-500 bg-gading p-3">
+          <div class="grid aspect-[4/5] place-items-center rounded-t-[138px] bg-hijau-50">
+            <span class="grid size-24 place-items-center rounded-full border-2 border-hijau-200 bg-white text-hijau-700"><UserRound :size="44" :stroke-width="1.5" /></span>
+            <span class="sr-only">Foto belum tersedia</span>
           </div>
         </div>
-        <p class="mt-5 font-display text-xl text-hijau-950">{{ sambutan.nama }}</p>
-        <p class="mt-1 text-sm text-tinta-muted">{{ sambutan.jabatan }}</p>
+        <p class="eyebrow mt-5">Penanggung Jawab</p>
+        <p class="mt-1 text-sm text-tinta-soft">{{ sambutan.jabatan }}</p>
+        <p class="mt-2 font-extrabold text-hijau-950">{{ sambutan.nama }}</p>
       </aside>
       <div class="max-w-[68ch]">
-        <Quote :size="40" class="text-emas-500" aria-hidden="true" />
-        <h2 class="judul-2 mt-4 text-hijau-950">Sambutan Kepala Dinas</h2>
-        <p class="mt-6 font-bold text-hijau-900">Assalamu'alaikum warahmatullahi wabarakatuh,</p>
+        <Quote :size="36" class="text-emas-500" aria-hidden="true" />
+        <p class="eyebrow mt-4">Sambutan</p>
+        <h2 class="judul-2 mt-2 text-hijau-950">Sambutan Kepala Dinas</h2>
+        <p class="mt-6 font-bold text-hijau-900">Assalamu’alaikum Warahmatullahi Wabarakatuh,</p>
         <div class="mt-4 space-y-4 text-[1.02rem] leading-[1.75] text-tinta-soft">
           <p v-for="(p, i) in sambutan.paragraf" :key="i">{{ p }}</p>
         </div>
-        <p class="mt-6 font-bold text-hijau-900">Wassalamu'alaikum warahmatullahi wabarakatuh.</p>
+        <p class="mt-6 font-bold text-hijau-900">Wassalamu’alaikum Warahmatullahi Wabarakatuh.</p>
+        <div class="mt-6 border-t border-garis pt-5">
+          <p class="text-sm text-tinta-muted">{{ sambutan.jabatan }}</p>
+          <p class="mt-1 font-extrabold text-hijau-950">{{ sambutan.nama }}</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Sekilas -->
-  <section id="sekilas" class="scroll-mt-40 bg-gading py-20 lg:py-24">
-    <div class="wrap grid items-center gap-12 lg:grid-cols-2">
-      <figure class="relative">
-        <img src="/img/foto-autoklaf.webp" alt="Petugas mengoperasikan autoklaf di laboratorium" class="aspect-[5/4] w-full rounded-[28px] object-cover shadow-angkat" />
-        <img src="/img/orn-flourish.webp" alt="" aria-hidden="true" class="pointer-events-none absolute -bottom-10 -left-10 w-40 -scale-x-100 opacity-90" />
+  <!-- Angka ringkas -->
+  <section class="border-y border-garis bg-white">
+    <dl class="wrap grid grid-cols-2 gap-x-6 gap-y-8 py-10 lg:grid-cols-4">
+      <div v-for="r in ringkasan" :key="r.label" class="border-t-2 border-emas-500 pt-4">
+        <dd class="font-display text-4xl text-hijau-800">{{ r.angka }}</dd>
+        <dt class="mt-1 font-extrabold text-hijau-950">{{ r.label }}</dt>
+        <p class="text-sm text-tinta-muted">{{ r.ket }}</p>
+      </div>
+    </dl>
+  </section>
+
+  <!-- 01 Sekilas -->
+  <section id="sekilas" class="seksi scroll-mt-28">
+    <div class="wrap grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+      <figure class="relative overflow-hidden rounded-[24px] bg-hijau-950 shadow-angkat">
+        <img src="/img/foto-autoklaf.webp" alt="Pengujian dan pengambilan sampel di laboratorium" class="aspect-[5/4] w-full object-cover" />
+        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-hijau-950/90 to-transparent p-5 pt-16">
+          <span class="eyebrow block !text-emas-400">Labakon</span>
+          <span class="font-bold text-white">Pengujian dan pengambilan sampel</span>
+        </figcaption>
       </figure>
       <div>
-        <SectionHead title="Laboratorium milik Pemerintah Provinsi Riau" />
-        <div class="mt-6 space-y-4 text-[1.02rem] leading-[1.75] text-tinta-soft">
-          <p>UPT Laboratorium Bahan Konstruksi dibentuk melalui Peraturan Gubernur Riau Nomor 46 Tahun 2020, dan ditetapkan sebagai <strong class="text-hijau-900">Badan Layanan Umum Daerah</strong> melalui Keputusan Gubernur Riau Nomor Kpts.330/V/2024. Tarif layanannya mengikuti Peraturan Gubernur Nomor 28 Tahun 2024.</p>
-          <p>Kompetensinya diakui Komite Akreditasi Nasional dengan kode <strong class="text-hijau-900">LP-750-IDN</strong>, dan teregistrasi sebagai Laboratorium Lingkungan dengan nomor <strong class="text-hijau-900">00131/LPJ/LABLING-1/LRK/KLHK</strong>.</p>
+        <p class="eyebrow">01 · Sekilas</p>
+        <h2 class="judul-2 mt-2 text-hijau-950">Laboratorium milik Pemerintah Provinsi Riau</h2>
+        <div class="mt-5 space-y-4 text-[1.02rem] leading-[1.75] text-tinta-soft">
+          <p>UPT Laboratorium Bahan Konstruksi dibentuk melalui Peraturan Gubernur Riau Nomor 46 Tahun 2020 dan ditetapkan sebagai <strong class="text-hijau-900">Badan Layanan Umum Daerah</strong> melalui Keputusan Gubernur Riau Nomor Kpts.330/V/2024. Tarif layanannya mengikuti Peraturan Gubernur Nomor 28 Tahun 2024.</p>
+          <p>Kompetensinya diakui Komite Akreditasi Nasional dengan kode <strong class="text-hijau-900">LP-750-IDN</strong>, dan teregistrasi sebagai Laboratorium Lingkungan dengan nomor <strong class="break-all text-hijau-900">00131/LPJ/LABLING-1/LRK/KLHK</strong>.</p>
         </div>
-        <dl class="mt-8 grid grid-cols-3 divide-x divide-gading-300 rounded-[24px] border border-gading-300 bg-white">
-          <div class="p-5"><dt class="text-sm text-tinta-muted">Jenis pengujian</dt><dd class="font-display text-3xl text-hijau-800">{{ statistik.jenisPengujian }}</dd></div>
-          <div class="p-5"><dt class="text-sm text-tinta-muted">Parameter</dt><dd class="font-display text-3xl text-hijau-800">{{ statistik.parameter }}</dd></div>
-          <div class="p-5"><dt class="text-sm text-tinta-muted">Produk layanan</dt><dd class="font-display text-3xl text-hijau-800">{{ statistik.produkLayanan }}</dd></div>
+        <dl class="mt-7 grid grid-cols-3 gap-3">
+          <div v-for="s in sekilasAngka" :key="s.label" class="rounded-2xl border border-garis bg-gading p-4">
+            <dd class="font-display text-2xl text-hijau-800 sm:text-3xl">{{ s.angka }}</dd>
+            <dt class="mt-0.5 text-xs font-semibold text-tinta-soft sm:text-sm">{{ s.label }}</dt>
+          </div>
         </dl>
-        <ul class="mt-6 space-y-2">
-          <li v-for="l in layanan" :key="l.kode" class="flex items-center justify-between gap-4 border-b border-gading-300 py-2 text-[0.95rem]">
-            <span class="font-semibold text-hijau-950">Laboratorium {{ l.nama }}</span>
-            <span class="shrink-0 text-tinta-muted">{{ l.jenis }} jenis</span>
-          </li>
-        </ul>
       </div>
     </div>
   </section>
 
-  <!-- Tugas & fungsi -->
-  <section id="tugas" class="scroll-mt-40 py-20 lg:py-24">
+  <!-- 02 Tugas dan fungsi -->
+  <section id="tugas" class="seksi scroll-mt-28 bg-gading">
     <div class="wrap">
-      <SectionHead title="Tugas dan fungsi" lead="Peraturan Gubernur Riau Nomor 46 Tahun 2020 tentang Pembentukan Unit Pelaksana Teknis pada Dinas PUPRPKPP Provinsi Riau, Pasal 7 ayat (1) dan (2)." />
-      <div class="mt-12 grid gap-10 lg:grid-cols-[1fr_1.5fr]">
-        <div class="self-start rounded-[28px] bg-hijau-900 p-8 text-white">
-          <h3 class="font-display text-2xl text-emas-400">Tugas</h3>
-          <p class="mt-4 leading-[1.75] text-hijau-50">{{ tugas }}</p>
+      <p class="eyebrow">02 · Tugas dan Fungsi</p>
+      <h2 class="judul-2 mt-2 text-hijau-950">Tugas dan fungsi</h2>
+      <p class="lead mt-4 max-w-3xl">Peraturan Gubernur Riau Nomor 46 Tahun 2020 tentang Pembentukan Unit Pelaksana Teknis Pada Dinas Pekerjaan Umum, Penataan Ruang, Perumahan, Kawasan Permukiman dan Pertanahan Provinsi Riau, Pasal 7 ayat (1) dan ayat (2).</p>
+      <div class="mt-10 grid gap-5 lg:grid-cols-[1fr_1.5fr]">
+        <div class="self-start rounded-[24px] border border-garis bg-white p-6 md:p-7">
+          <h3 class="eyebrow !text-hijau-700">Tugas</h3>
+          <p class="mt-3 leading-[1.75] text-tinta-soft">{{ tugas }}</p>
         </div>
-        <div>
-          <h3 class="font-display text-2xl text-hijau-950">Fungsi</h3>
-          <ol class="mt-4 divide-y divide-garis">
-            <li v-for="(f, i) in fungsi" :key="i" class="flex gap-5 py-4">
-              <span class="w-6 shrink-0 font-display text-lg text-emas-600">{{ String.fromCharCode(97 + i) }}.</span>
+        <div class="rounded-[24px] border border-garis bg-white p-6 md:p-7">
+          <h3 class="eyebrow">Fungsi</h3>
+          <ol class="mt-3 space-y-3">
+            <li v-for="(f, i) in fungsi" :key="i" class="flex gap-4">
+              <span class="w-5 shrink-0 font-bold text-merah-600">{{ String.fromCharCode(97 + i) }}.</span>
               <p class="text-tinta-soft">{{ f }}</p>
             </li>
           </ol>
@@ -133,127 +159,156 @@ onBeforeUnmount(() => observer?.disconnect())
     </div>
   </section>
 
-  <!-- AMANTU -->
-  <section id="motto" class="anyaman scroll-mt-40 relative overflow-hidden bg-hijau-900 py-20 text-white lg:py-24">
+  <!-- 03 Motto -->
+  <section id="motto" class="anyaman seksi scroll-mt-28 relative overflow-hidden bg-hijau-900 text-white">
+    <div class="pita-songket-tipis absolute inset-x-0 top-0" aria-hidden="true" />
     <div class="wrap">
-      <SectionHead dark title="AMANTU, enam nilai kerja" lead="Akurat, Mutu, Akuntabel, Nyaman, Tanggap, dan Unggul menjadi pegangan personel laboratorium dalam melayani setiap permohonan." />
-      <p class="mt-12 font-display text-[clamp(3.5rem,12vw,9rem)] leading-none tracking-[0.12em] text-emas-500" aria-hidden="true">AMANTU</p>
-      <ul class="mt-8 grid gap-px overflow-hidden rounded-[28px] bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
-        <li v-for="(n, i) in amantu" :key="i" class="flex gap-5 bg-hijau-900 p-6">
+      <p class="eyebrow !text-emas-400">03 · Motto</p>
+      <h2 class="judul-2 mt-2">AMANTU, enam nilai kerja</h2>
+      <p class="mt-4 max-w-2xl text-hijau-100/85">Akurat, Mutu, Akuntabel, Nyaman, Tanggap, dan Unggul menjadi pegangan personel laboratorium dalam melayani setiap permohonan.</p>
+      <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <li v-for="(n, i) in amantu" :key="i" class="rounded-[20px] border border-white/15 bg-white/5 p-5 md:p-6">
           <span class="font-display text-4xl leading-none text-emas-400">{{ n.huruf }}</span>
-          <span>
-            <span class="block text-lg font-extrabold">{{ n.nama }}</span>
-            <span class="mt-1 block text-[0.95rem] text-hijau-100/80">{{ n.teks }}</span>
-          </span>
+          <span class="mt-3 block text-lg font-extrabold">{{ n.nama }}</span>
+          <span class="mt-1 block text-[0.95rem] text-hijau-100/80">{{ n.teks }}</span>
         </li>
       </ul>
     </div>
   </section>
 
-  <!-- Struktur -->
-  <section id="struktur" class="scroll-mt-40 py-20 lg:py-24">
+  <!-- 04 Struktur -->
+  <section id="struktur" class="seksi scroll-mt-28">
     <div class="wrap">
-      <SectionHead center title="Struktur organisasi" lead="Kelembagaan UPT Laboratorium Bahan Konstruksi pada Dinas PUPRPKPP Provinsi Riau." />
-      <div class="mt-12 flex flex-col items-center">
-        <div class="w-full max-w-sm rounded-2xl bg-hijau-950 px-6 py-5 text-center text-white">
-          <p class="text-sm text-emas-400">Pimpinan dinas</p>
-          <p class="mt-1 font-extrabold">Kepala Dinas PUPRPKPP Provinsi Riau</p>
+      <p class="eyebrow">04 · Struktur</p>
+      <h2 class="judul-2 mt-2 text-hijau-950">Struktur Organisasi Struktural</h2>
+      <p class="lead mt-4 max-w-3xl">Struktur kelembagaan UPT Laboratorium Bahan Konstruksi pada Dinas Pekerjaan Umum, Penataan Ruang, Perumahan, Kawasan Permukiman dan Pertanahan Provinsi Riau.</p>
+
+      <div class="mx-auto mt-10 max-w-4xl">
+        <div class="flex flex-col gap-3 rounded-2xl border border-hijau-200 bg-hijau-50 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <div class="flex items-center gap-3">
+            <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-hijau-800 text-emas-400"><Landmark :size="20" /></span>
+            <span>
+              <span class="block text-xs font-extrabold uppercase tracking-[0.1em] text-hijau-800">Dinas PUPRPKPP Provinsi Riau</span>
+              <span class="block text-sm text-tinta-soft">Pekerjaan Umum, Penataan Ruang, Perumahan, Kawasan Permukiman dan Pertanahan</span>
+            </span>
+          </div>
+          <span class="sm:text-right">
+            <span class="block text-xs font-extrabold uppercase tracking-[0.1em] text-hijau-800">UPT Laboratorium Bahan Konstruksi</span>
+            <span class="block text-sm text-tinta-soft">Struktur Organisasi</span>
+          </span>
         </div>
-        <span class="h-8 w-0.5 bg-emas-500" aria-hidden="true" />
-        <div class="w-full max-w-sm rounded-2xl border-2 border-emas-500 bg-emas-100 px-6 py-5 text-center">
-          <p class="text-sm text-emas-700">Kepala unit pelaksana teknis</p>
-          <p class="mt-1 font-extrabold text-hijau-950">Kepala UPT Laboratorium Bahan Konstruksi</p>
-        </div>
-        <span class="h-8 w-0.5 bg-emas-500" aria-hidden="true" />
-        <div class="relative grid w-full gap-4 pt-8 md:grid-cols-3">
-          <span class="absolute left-[16.66%] right-[16.66%] top-0 hidden h-0.5 bg-emas-500 md:block" aria-hidden="true" />
-          <div v-for="s in seksi" :key="s.nama" class="relative rounded-2xl border border-garis bg-white p-6 text-center">
-            <span class="absolute -top-8 left-1/2 hidden h-8 w-0.5 -translate-x-1/2 bg-emas-500 md:block" aria-hidden="true" />
-            <p class="font-extrabold text-hijau-950">{{ s.nama }}</p>
-            <p class="mt-2 text-sm text-tinta-soft">{{ s.teks }}</p>
+
+        <div class="mt-8 flex flex-col items-center">
+          <div class="w-full max-w-xs rounded-2xl bg-hijau-950 px-6 py-5 text-center text-white">
+            <p class="text-xs font-extrabold uppercase tracking-[0.1em] text-emas-400">Pimpinan Dinas</p>
+            <p class="mt-1 font-extrabold">Kepala Dinas PUPRPKPP<br />Provinsi Riau</p>
+          </div>
+          <span class="h-7 w-0.5 bg-emas-500" aria-hidden="true" />
+          <div class="w-full max-w-xs rounded-2xl border-2 border-emas-500 bg-emas-100 px-6 py-5 text-center">
+            <p class="text-xs font-extrabold uppercase tracking-[0.1em] text-emas-700">Kepala Unit Pelaksana Teknis</p>
+            <p class="mt-1 font-extrabold text-hijau-950">Kepala UPT<br />Laboratorium Bahan Konstruksi</p>
+          </div>
+          <span class="h-7 w-0.5 bg-emas-500" aria-hidden="true" />
+          <div class="relative grid w-full gap-4 md:grid-cols-3 md:pt-7">
+            <span class="absolute left-[16.66%] right-[16.66%] top-0 hidden h-0.5 bg-emas-500 md:block" aria-hidden="true" />
+            <div v-for="s in seksi" :key="s.nama" class="relative rounded-2xl border border-garis bg-white p-5 text-center">
+              <span class="absolute -top-7 left-1/2 hidden h-7 w-0.5 -translate-x-1/2 bg-emas-500 md:block" aria-hidden="true" />
+              <span class="mx-auto grid size-10 place-items-center rounded-xl bg-hijau-50 text-hijau-700"><AppIcon :name="s.ikon" :size="20" /></span>
+              <p class="mt-3 font-extrabold text-hijau-950">{{ s.nama }}</p>
+              <p class="mt-1.5 text-sm text-tinta-soft">{{ s.teks }}</p>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Operasional -->
-  <section id="operasional" class="scroll-mt-40 bg-gading py-20 lg:py-24">
+  <!-- 05 Operasional -->
+  <section id="operasional" class="seksi scroll-mt-28 bg-gading">
     <div class="wrap">
-      <SectionHead title="Susunan operasional layanan" lead="Peran yang menjalankan layanan sehari-hari, dari penerimaan permohonan sampai penerbitan laporan hasil uji." />
-      <ul class="mt-12 grid gap-x-10 gap-y-2 md:grid-cols-2">
-        <li v-for="o in operasional" :key="o.peran" class="flex gap-4 border-b border-gading-300 py-5">
-          <span class="mt-1.5 size-2.5 shrink-0 rotate-45 bg-emas-500" aria-hidden="true" />
-          <span>
-            <span class="block font-extrabold text-hijau-950">{{ o.peran }}</span>
-            <span class="mt-1 block text-[0.95rem] text-tinta-soft">{{ o.teks }}</span>
-          </span>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- Sejarah -->
-  <section id="sejarah" class="scroll-mt-40 py-20 lg:py-24">
-    <div class="wrap grid gap-12 lg:grid-cols-[1fr_2fr]">
-      <div class="lg:sticky lg:top-44 lg:self-start">
-        <SectionHead title="Perjalanan laboratorium" lead="Nomenklatur dan kewenangannya berubah mengikuti perkembangan organisasi Pemerintah Provinsi Riau, sejak 2001 hingga kini." />
-      </div>
-      <ol class="relative border-l-2 border-emas-500/50 pl-8">
-        <li v-for="s in sejarah" :key="s.tahun" class="relative pb-10 last:pb-0">
-          <span class="absolute -left-[41px] top-1 size-4 rotate-45 border-2 border-emas-500 bg-white" aria-hidden="true" />
-          <p class="font-display text-3xl text-emas-600">{{ s.tahun }}</p>
-          <h3 class="mt-1 text-lg font-extrabold text-hijau-950">{{ s.judul }}</h3>
-          <p class="mt-1 max-w-[62ch] text-tinta-soft">{{ s.teks }}</p>
+      <p class="eyebrow">05 · Operasional</p>
+      <h2 class="judul-2 mt-2 text-hijau-950">Susunan Operasional Layanan</h2>
+      <p class="lead mt-4 max-w-3xl">Peran yang menjalankan layanan laboratorium, dari penerimaan permohonan sampai penerbitan laporan hasil pengujian, serta pembagian tugas operasional sehari-hari.</p>
+      <ol class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <li v-for="(o, i) in operasional" :key="o.peran" class="rounded-[20px] border border-garis bg-white p-5">
+          <span class="grid size-9 place-items-center rounded-full bg-hijau-800 text-sm font-extrabold text-emas-400">{{ dua(i + 1) }}</span>
+          <p class="mt-4 font-extrabold leading-snug text-hijau-950">{{ o.peran }}</p>
+          <p class="mt-1.5 text-sm text-tinta-soft">{{ o.teks }}</p>
         </li>
       </ol>
     </div>
   </section>
 
-  <!-- Akreditasi -->
-  <section id="akreditasi" class="scroll-mt-40 bg-gading py-20 lg:py-24">
+  <!-- 06 Sejarah -->
+  <section id="sejarah" class="seksi scroll-mt-28">
     <div class="wrap">
-      <SectionHead title="Akreditasi dan registrasi" lead="Dua kredensial utama. Lampiran dan suplemen akreditasi tergabung pada sertifikat KAN." />
-      <ul class="mt-10 grid gap-5 md:grid-cols-2">
-        <li v-for="a in akreditasi" :key="a.kode" class="flex flex-col gap-6 rounded-[28px] border border-gading-300 bg-white p-7 sm:flex-row sm:items-center">
-          <span class="grid h-24 w-36 shrink-0 place-items-center rounded-2xl bg-gading p-3"><img :src="a.logo" :alt="a.lembaga" class="max-h-full w-auto" /></span>
-          <span>
-            <span class="block font-display text-xl text-hijau-950">{{ a.judul }}</span>
-            <span class="mt-1 block break-all font-bold text-hijau-700">{{ a.nomor }}</span>
-            <span class="mt-1 block text-sm text-tinta-muted">{{ a.lembaga }}</span>
-            <a href="#" class="mt-3 inline-flex items-center gap-1 text-sm font-bold text-hijau-800 underline decoration-emas-500 underline-offset-4"><Search :size="14" /> Lihat sertifikat</a>
+      <p class="eyebrow">06 · Sejarah</p>
+      <h2 class="judul-2 mt-2 text-hijau-950">Perjalanan laboratorium</h2>
+      <p class="lead mt-4 max-w-3xl">Nomenklatur dan kewenangannya berubah mengikuti perkembangan organisasi Pemerintah Provinsi Riau, sejak tahun 2001 hingga kini.</p>
+      <ol class="relative mt-10 border-l-2 border-emas-500 pl-7 md:pl-10">
+        <li v-for="s in sejarah" :key="s.tahun" class="relative pb-8 last:pb-0">
+          <span class="absolute -left-[35px] top-6 size-3 rotate-45 bg-emas-500 ring-4 ring-white md:-left-[47px]" aria-hidden="true" />
+          <div class="rounded-2xl border border-garis bg-white p-5">
+            <p class="font-display text-xl text-merah-600">{{ s.tahun }}</p>
+            <h3 class="mt-1 font-extrabold text-hijau-950">{{ s.judul }}</h3>
+            <p class="mt-1 text-[0.95rem] text-tinta-soft">{{ s.teks }}</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 07 Kredensial -->
+  <section id="akreditasi" class="seksi scroll-mt-28 bg-gading">
+    <div class="wrap">
+      <p class="eyebrow">07 · Kredensial</p>
+      <h2 class="judul-2 mt-2 text-hijau-950">Akreditasi dan registrasi</h2>
+      <p class="lead mt-4 max-w-3xl">Dua kredensial utama: akreditasi KAN dan registrasi laboratorium lingkungan. Lampiran serta suplemen akreditasi tergabung pada kartu KAN.</p>
+      <ul class="mt-10 grid gap-4 md:grid-cols-2">
+        <li v-for="a in akreditasi" :key="a.kode" class="flex items-center gap-4 rounded-[24px] border border-garis bg-white p-5 sm:gap-5 sm:p-6">
+          <span class="grid h-16 w-24 shrink-0 place-items-center rounded-xl bg-gading p-2"><img :src="a.logo" :alt="a.lembaga" class="max-h-full w-auto" /></span>
+          <span class="min-w-0">
+            <span class="eyebrow block !text-[0.65rem]">{{ a.label }}</span>
+            <span class="mt-1 block font-extrabold text-hijau-950">{{ a.judul }}</span>
+            <span class="block break-all text-sm font-semibold text-hijau-700">{{ a.nomor }}</span>
+            <span class="block text-sm text-tinta-muted">{{ a.lembaga }}</span>
           </span>
         </li>
       </ul>
     </div>
   </section>
 
-  <!-- Dokumentasi -->
-  <section id="dokumentasi" class="scroll-mt-40 py-20 lg:py-24">
+  <!-- 08 Dokumentasi -->
+  <section class="anyaman seksi bg-hijau-950 text-white">
     <div class="wrap">
       <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-        <SectionHead title="Kegiatan laboratorium" lead="Pengujian di laboratorium dan pengambilan sampel di lapangan." />
-        <a href="#" class="btn btn-garis shrink-0"><ImageIcon :size="18" /> Semua dokumentasi</a>
+        <div>
+          <p class="eyebrow !text-emas-400">08 · Dokumentasi</p>
+          <h2 class="judul-2 mt-2">Kegiatan laboratorium</h2>
+          <p class="mt-3 text-hijau-100/85">Pengujian di laboratorium dan pengambilan sampel di lapangan.</p>
+        </div>
+        <a href="/galeri" class="btn btn-garis-terang shrink-0"><ImageIcon :size="18" /> Lihat semua dokumentasi <ArrowRight :size="18" /></a>
       </div>
-      <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <li v-for="g in galeri.slice(0, 4)" :key="g.src" class="group relative overflow-hidden rounded-[24px] bg-hijau-950">
+      <ul class="mt-10 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
+        <li v-for="g in galeri.slice(0, 4)" :key="g.judul" class="group relative overflow-hidden rounded-[20px] bg-hijau-900">
           <img :src="g.src" :alt="g.judul" class="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105" />
           <div class="absolute inset-0 bg-gradient-to-t from-hijau-950/90 to-transparent" />
-          <p class="absolute inset-x-0 bottom-0 p-4 font-bold text-white">{{ g.judul }}</p>
+          <p class="absolute inset-x-0 bottom-0 p-3 text-sm font-bold md:p-4">{{ g.judul }}</p>
         </li>
       </ul>
     </div>
   </section>
 
-  <section class="wrap pb-20">
-    <div class="anyaman flex flex-col items-start justify-between gap-6 rounded-[32px] bg-hijau-900 p-8 text-white md:flex-row md:items-center md:p-12">
+  <!-- CTA -->
+  <section class="bg-hijau-900 text-white">
+    <div class="wrap flex flex-col justify-between gap-8 py-12 md:py-14 lg:flex-row lg:items-center">
       <div class="max-w-xl">
         <h2 class="judul-2">Ingin menguji bahan atau mengambil sampel?</h2>
-        <p class="mt-2 text-hijau-100/85">Ajukan permohonan secara online, lalu pantau prosesnya hingga Laporan Hasil Uji terbit.</p>
+        <p class="mt-3 text-hijau-100/85">Ajukan permohonan secara online tanpa membuat akun, lalu pantau prosesnya hingga Laporan Hasil Pengujian terbit.</p>
       </div>
-      <div class="flex flex-wrap gap-3">
-        <a href="#" class="btn btn-emas">Ajukan pengujian <ArrowRight :size="18" /></a>
-        <a href="#" class="btn btn-garis-terang"><Search :size="18" /> Lacak permohonan</a>
+      <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <a href="/ajukan" class="btn btn-emas">Ajukan Pengujian <ArrowRight :size="18" /></a>
+        <a href="/akses" class="btn btn-garis-terang"><Search :size="18" /> Lacak Permohonan</a>
       </div>
     </div>
   </section>
