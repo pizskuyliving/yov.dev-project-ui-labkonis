@@ -125,10 +125,10 @@ const dua = (n) => String(n).padStart(2, '0')
           <p>UPT Laboratorium Bahan Konstruksi dibentuk melalui Peraturan Gubernur Riau Nomor 46 Tahun 2020 dan ditetapkan sebagai <strong class="text-hijau-900">Badan Layanan Umum Daerah</strong> melalui Keputusan Gubernur Riau Nomor Kpts.330/V/2024. Tarif layanannya mengikuti Peraturan Gubernur Nomor 28 Tahun 2024.</p>
           <p>Kompetensinya diakui Komite Akreditasi Nasional dengan kode <strong class="text-hijau-900">LP-750-IDN</strong>, dan teregistrasi sebagai Laboratorium Lingkungan dengan nomor <strong class="break-all text-hijau-900">00131/LPJ/LABLING-1/LRK/KLHK</strong>.</p>
         </div>
-        <dl class="mt-7 grid grid-cols-3 gap-3">
-          <div v-for="s in sekilasAngka" :key="s.label" class="rounded-2xl border border-garis bg-gading p-4">
+        <dl class="mt-7 grid gap-3 min-[380px]:grid-cols-3">
+          <div v-for="s in sekilasAngka" :key="s.label" class="flex items-baseline gap-3 rounded-2xl border border-garis bg-gading px-4 py-3 min-[380px]:block min-[380px]:p-4">
             <dd class="font-display text-2xl text-hijau-800 sm:text-3xl">{{ s.angka }}</dd>
-            <dt class="mt-0.5 text-xs font-semibold text-tinta-soft sm:text-sm">{{ s.label }}</dt>
+            <dt class="text-xs font-semibold text-tinta-soft min-[380px]:mt-0.5 sm:text-sm">{{ s.label }}</dt>
           </div>
         </dl>
       </div>

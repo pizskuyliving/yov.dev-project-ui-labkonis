@@ -97,7 +97,10 @@ const nilai = [
   <section id="alur" class="scroll-mt-28 bg-gading pb-14 pt-10 md:pb-20 md:pt-14">
     <div class="wrap">
       <figure class="overflow-hidden rounded-[24px] border-[3px] border-emas-500 bg-white p-2 shadow-lembut md:p-3">
-        <img src="/img/infografis-alur.webp" alt="Infografis alur pelayanan laboratorium: sembilan tahap dari pengajuan permohonan sampai survei kepuasan pelanggan, dengan Jalur A dan Jalur B untuk sampel." class="w-full rounded-[16px]" />
+        <!-- Di ponsel infografis tetap berukuran terbaca dan bisa digeser ke samping -->
+        <div class="overflow-x-auto rounded-[16px] [scrollbar-width:thin] md:overflow-visible" tabindex="0" aria-label="Infografis alur pelayanan, geser untuk melihat semua tahap">
+          <img src="/img/infografis-alur.webp" alt="Infografis alur pelayanan laboratorium: sembilan tahap dari pengajuan permohonan sampai survei kepuasan pelanggan, dengan Jalur A dan Jalur B untuk sampel." class="w-full min-w-[760px] rounded-[16px] md:min-w-0" />
+        </div>
       </figure>
       <div class="mt-6 flex justify-end">
         <RouterLink to="/panduan/alur" class="btn btn-hijau">Lihat Alur Secara Detail <ArrowRight :size="18" /></RouterLink>

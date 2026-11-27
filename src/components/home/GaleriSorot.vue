@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-vue-next'
 import { galeri } from '@/data/site'
 
@@ -9,11 +9,15 @@ const item = computed(() => galeri[aktif.value])
 const kartu = computed(() => [0, 1, 2].map((d) => (aktif.value + d) % galeri.length))
 const geser = (d) => (aktif.value = (aktif.value + d + galeri.length) % galeri.length)
 const dua = (n) => String(n).padStart(2, '0')
+
+// kartu berputar mengikuti foto aktif; di ponsel geser kembali ke awal daftar
+const daftar = ref(null)
+watch(aktif, () => daftar.value?.scrollTo({ left: 0, behavior: 'smooth' }))
 </script>
 
 <template>
-  <div class="grid gap-5 lg:grid-cols-[1.15fr_1fr]">
-    <figure class="relative aspect-[4/3] overflow-hidden rounded-[24px] bg-hijau-950 lg:aspect-auto lg:min-h-[400px]">
+  <div class="grid grid-cols-1 gap-5 lg:grid-cols-[1.15fr_1fr]">
+    <figure class="relative aspect-[4/3] min-w-0 overflow-hidden rounded-[24px] bg-hijau-950 lg:aspect-auto lg:min-h-[400px]">
       <Transition name="fade" mode="out-in">
         <img :key="aktif" :src="item.src" :alt="item.judul" class="absolute inset-0 size-full object-cover" />
       </Transition>
@@ -25,9 +29,9 @@ const dua = (n) => String(n).padStart(2, '0')
       </figcaption>
     </figure>
 
-    <div class="flex flex-col">
-      <ul class="grid grow grid-cols-3 gap-3">
-        <li v-for="(idx, n) in kartu" :key="idx">
+    <div class="flex min-w-0 flex-col">
+      <ul ref="daftar" class="-mx-1 flex grow snap-x snap-mandatory gap-3 overflow-x-auto px-1 pb-1 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-3 lg:overflow-visible lg:px-0 lg:pb-0" aria-label="Pilih foto">
+        <li v-for="(idx, n) in kartu" :key="idx" class="w-[168px] shrink-0 snap-start sm:w-[190px] lg:w-auto">
           <button
             type="button"
             class="flex h-full w-full flex-col rounded-[20px] border p-3 text-left transition-colors sm:p-4"
@@ -36,7 +40,7 @@ const dua = (n) => String(n).padStart(2, '0')
             @click="aktif = idx"
           >
             <span class="eyebrow !text-[0.62rem] !tracking-[0.1em]" :class="n === 0 ? '!text-emas-400' : ''">{{ n === 0 ? 'Sedang ditampilkan' : 'Dokumentasi' }}</span>
-            <span class="mt-2 font-extrabold leading-snug" :class="n === 0 ? 'text-white' : 'text-hijau-950'">{{ galeri[idx].judul }}</span>
+            <span class="mt-2 text-[0.95rem] font-extrabold leading-snug" :class="n === 0 ? 'text-white' : 'text-hijau-950'">{{ galeri[idx].judul }}</span>
             <span class="mt-2 hidden grow text-sm sm:block" :class="n === 0 ? 'text-hijau-100/85' : 'text-tinta-muted'">{{ galeri[idx].ket }}</span>
             <span class="mt-4 flex items-center justify-between text-[0.65rem] font-bold uppercase tracking-[0.1em]" :class="n === 0 ? 'text-hijau-100' : 'text-tinta-muted'">
               <span class="hidden sm:inline">{{ n === 0 ? 'Foto utama' : 'Tampilkan' }}</span>

@@ -6,7 +6,7 @@
  * survei (7–9). Kotak sampel berjalan menyusuri jalan; penanda tahap menyala bergantian.
  * Butuh gsap + MotionPathPlugin + ScrollTrigger. Tanpa animasi, gambar tetap utuh.
  */
-import { ref, computed, onMounted, onBeforeUnmount, nextTick } from 'vue'
+import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { MotionPathPlugin } from 'gsap/MotionPathPlugin'
@@ -63,6 +63,15 @@ const detail = computed(() => {
   return { kode: String(t.no), judul: t.judul, poin: t.poin, opsi: t.opsi, catatan: t.catatan, ikon: t.ikon, oleh: t.oleh }
 })
 const indeksTampil = computed(() => pilihan.value ?? langkah.value)
+
+/* Di ponsel daftar tahap bisa digeser; tahap aktif selalu digeser ke tengah */
+const daftarTahap = ref(null)
+watch(indeksTampil, (i) => {
+  const ol = daftarTahap.value
+  if (!ol || i == null || i < 0 || ol.scrollWidth <= ol.clientWidth) return
+  const li = ol.children[i]
+  ol.scrollTo({ left: li.offsetLeft - (ol.clientWidth - li.offsetWidth) / 2, behavior: reduced ? 'auto' : 'smooth' })
+})
 
 let ctx = null
 let timeline = null
@@ -623,11 +632,11 @@ onBeforeUnmount(() => {
 
     <!-- Panel tahap -->
     <div class="anyaman bg-hijau-900 text-white">
-      <ol class="flex gap-px overflow-x-auto bg-hijau-950/60 [scrollbar-width:thin]" aria-label="Pilih tahap">
-        <li v-for="(p, i) in PENANDA" :key="p.kode" class="min-w-[150px] flex-1">
+      <ol ref="daftarTahap" class="flex snap-x gap-px overflow-x-auto bg-hijau-950/60 [scrollbar-width:none] md:grid md:grid-cols-5 md:overflow-visible" aria-label="Pilih tahap">
+        <li v-for="(p, i) in PENANDA" :key="p.kode" class="min-w-[150px] flex-1 snap-start md:min-w-0">
           <button
             type="button"
-            class="relative flex h-full w-full items-start gap-2.5 bg-hijau-900 px-3.5 py-3 text-left transition-colors hover:bg-hijau-800"
+            class="relative flex h-full w-full items-start gap-2.5 bg-hijau-900 px-3.5 py-3 text-left transition-colors hover:bg-hijau-800 md:flex-col md:gap-1.5 lg:flex-row lg:gap-2.5"
             :class="indeksTampil === i ? '!bg-hijau-950' : ''"
             :aria-pressed="indeksTampil === i"
             @click="pickPenanda(i)"
