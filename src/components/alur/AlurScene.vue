@@ -30,6 +30,9 @@ const PENANDA = [
 ]
 const F_SITUS = 0.34
 const F_RUMAH = 0.49
+const F_PARKIR = 0.62 // mobil petugas menunggu di kanan gedung
+const F_JEMPUT = 0.372 // berhenti tepat setelah penanda A/B
+const F_TIBA = 0.408 // berhenti sebelum penanda 5, tidak menutupi tangga
 
 const root = ref(null)
 const svg = ref(null)
@@ -99,8 +102,11 @@ function resetState(stage) {
     gsap.set('.coin', { y: 0, opacity: 0 })
     gsap.set('.pay-light', { fill: stage >= 2 ? '#2e9439' : '#e52317' })
 
-    gsap.set('.truck', { motionPath: diJalan(F_RUMAH + 0.02, F_RUMAH + 0.02), opacity: A ? 1 : 0 })
+    const fMobil = stage >= 3 ? F_TIBA : F_PARKIR
+    gsap.set('.truck', { motionPath: diJalan(fMobil, fMobil), opacity: A ? 1 : 0 })
     gsap.set('.truck-cargo', { opacity: 0 })
+    gsap.set('.truck-arah', { scaleX: 1, svgOrigin: '44 0' })
+    gsap.set('.truck-teks', { scaleX: 1, svgOrigin: '30 0' })
     gsap.set('.porter', { motionPath: diJalan(F_SITUS - 0.04, F_SITUS - 0.04), opacity: 0 })
     gsap.set('.kotak-situs', { opacity: stage >= 3 ? 0 : 1, scale: 1, transformOrigin: '50% 100%' })
     gsap.set('.kotak-pintu', { opacity: 0, scale: 1, transformOrigin: '50% 100%' })
@@ -129,7 +135,7 @@ function babakPengajuan() {
     .call(nyalakan, [0])
     .to('.form-line', { scaleX: 1, duration: 0.4, stagger: 0.25, ease: 'power2.out' })
     .call(nyalakan, [1], '+=.2')
-    .to('.kaca-pembesar', { x: 70, duration: 0.8, ease: 'sine.inOut', yoyo: true, repeat: 1 })
+    .to('.kaca-pembesar', { x: 44, duration: 0.8, ease: 'sine.inOut', yoyo: true, repeat: 1 })
     .call(nyalakan, [2])
     .to('.ok-check', { scale: 1, duration: 0.45, ease: 'back.out(3)' })
     .call(nyalakan, [3], '+=.3')
@@ -142,16 +148,22 @@ function babakSampel() {
   const tl = gsap.timeline().call(nyalakan, [4])
   if (jalur.value === 'A') {
     tl.set('.truck', { opacity: 1 })
-      .to('.truck', { motionPath: diJalan(F_RUMAH + 0.02, F_SITUS + 0.01), duration: 1.6, ease: 'power1.inOut' })
+      // berbalik menghadap kiri, menuju lokasi proyek
+      .to('.truck-arah', { scaleX: -1, svgOrigin: '44 0', duration: 0.25, ease: 'power1.inOut' })
+      .to('.truck-teks', { scaleX: -1, svgOrigin: '30 0', duration: 0.25, ease: 'power1.inOut' }, '<')
+      .to('.truck', { motionPath: diJalan(F_PARKIR, F_JEMPUT), duration: 2, ease: 'power1.inOut' }, '<.1')
       .to('.kotak-situs', { scale: 1.25, duration: 0.15, yoyo: true, repeat: 1 })
       .to('.kotak-situs', { opacity: 0, duration: 0.2 })
       .to('.truck-cargo', { opacity: 1, duration: 0.2 }, '<')
-      .to('.truck', { motionPath: diJalan(F_SITUS + 0.01, F_RUMAH - 0.03), duration: 1.6, ease: 'power1.inOut' }, '+=.2')
+      // berbalik lagi menghadap kanan, kembali ke gedung laboratorium
+      .to('.truck-arah', { scaleX: 1, svgOrigin: '44 0', duration: 0.25, ease: 'power1.inOut' }, '+=.2')
+      .to('.truck-teks', { scaleX: 1, svgOrigin: '30 0', duration: 0.25, ease: 'power1.inOut' }, '<')
+      .to('.truck', { motionPath: diJalan(F_JEMPUT, F_TIBA), duration: 1.2, ease: 'power1.inOut' }, '<.1')
   } else {
     tl.set('.truck', { opacity: 0 })
       .to('.kotak-situs', { opacity: 0, duration: 0.2 })
       .to('.porter', { opacity: 1, duration: 0.3 }, '<')
-      .to('.porter', { motionPath: diJalan(F_SITUS - 0.04, F_RUMAH - 0.03), duration: 2.4, ease: 'none' })
+      .to('.porter', { motionPath: diJalan(F_SITUS - 0.04, F_TIBA), duration: 2.4, ease: 'none' })
       .to('.porter-langkah', { rotation: 8, transformOrigin: '50% 0%', duration: 0.2, yoyo: true, repeat: 11, ease: 'sine.inOut' }, '<')
   }
   return tl
@@ -403,8 +415,8 @@ onBeforeUnmount(() => {
           <g class="ok-check"><circle cx="240" cy="378" r="11" fill="#2e9439" /><path d="M234 378 l4 4 l8 -9" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" /></g>
           <!-- terminal bayar -->
           <rect x="270" y="364" width="36" height="40" rx="5" fill="#0a5a26" />
-          <rect x="276" y="370" width="24" height="12" rx="2" fill="#c3e0a8" />
-          <text x="288" y="379.5" text-anchor="middle" font-size="8" font-weight="800" fill="#0a5a26" font-family="Plus Jakarta Sans, sans-serif">BAYAR</text>
+          <rect x="274" y="369" width="28" height="13" rx="2" fill="#c3e0a8" />
+          <text x="288" y="378.3" text-anchor="middle" font-size="6.5" font-weight="800" letter-spacing="0.2" fill="#0a5a26" font-family="Plus Jakarta Sans, sans-serif">BAYAR</text>
           <circle class="pay-light" cx="288" cy="393" r="4.5" fill="#e52317" />
           <g fill="#f1cf07" stroke="#b49a00" stroke-width="1.5"><circle class="coin" cx="288" cy="348" r="6.5" /><circle class="coin" cx="288" cy="348" r="6.5" /></g>
         </g>
@@ -505,14 +517,16 @@ onBeforeUnmount(() => {
 
         <!-- Kendaraan petugas (Jalur A) -->
         <g class="truck">
+          <g class="truck-arah">
           <rect x="-2" y="-34" width="64" height="26" rx="4" fill="#ffffff" stroke="#0a5a26" stroke-width="2.5" />
           <rect x="-2" y="-22" width="64" height="4" fill="#f1cf07" />
           <path d="M62 -30 L80 -30 L90 -17 L90 -8 L62 -8Z" fill="#0a5a26" />
           <path d="M67 -26 L78 -26 L84 -18 L67 -18Z" fill="#c3e0a8" />
-          <text x="30" y="-26" text-anchor="middle" font-size="7" font-weight="800" fill="#0a5a26" font-family="Plus Jakarta Sans, sans-serif">LABKONIS</text>
+          <g class="truck-teks"><text x="30" y="-26" text-anchor="middle" font-size="7" font-weight="800" fill="#0a5a26" font-family="Plus Jakarta Sans, sans-serif">LABKONIS</text></g>
           <g class="truck-cargo"><rect x="18" y="-50" width="24" height="16" rx="2" fill="#f1cf07" stroke="#b49a00" stroke-width="2" /></g>
           <circle cx="14" cy="-6" r="7" fill="#16241c" /><circle cx="14" cy="-6" r="2.5" fill="#e9dbb6" />
           <circle cx="74" cy="-6" r="7" fill="#16241c" /><circle cx="74" cy="-6" r="2.5" fill="#e9dbb6" />
+          </g>
         </g>
 
         <!-- Pemohon mengantar sampel (Jalur B) -->
@@ -538,7 +552,7 @@ onBeforeUnmount(() => {
               <rect class="lhu-line" x="1076" y="326" width="98" height="6" rx="3" />
               <rect class="lhu-line" x="1076" y="340" width="60" height="6" rx="3" />
             </g>
-            <path class="signature" d="M1080 386 c6 -14 12 -14 10 0 c-2 10 8 -12 14 -4 c4 6 8 -4 14 -2" fill="none" stroke="#1f4fa0" stroke-width="2" stroke-linecap="round" pathLength="1" stroke-dasharray="1" />
+            <path class="signature" d="M1080 386 c6 -14 12 -14 10 0 c-2 10 8 -12 14 -4 c4 6 8 -4 14 -2" fill="none" stroke="#1f4fa0" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" />
             <line x1="1076" y1="396" x2="1132" y2="396" stroke="#c3e0a8" stroke-width="1.5" />
             <g class="stempel">
               <circle cx="1158" cy="378" r="18" fill="none" stroke="#e52317" stroke-width="2.5" />
@@ -557,8 +571,10 @@ onBeforeUnmount(() => {
           </g>
           <rect x="1315" y="310" width="54" height="8" rx="4" fill="#c3e0a8" />
           <text x="1342" y="342" text-anchor="middle" font-size="9" font-weight="700" fill="#4a5a50" font-family="Plus Jakarta Sans, sans-serif">Survei</text>
-          <g fill="#f1cf07" stroke="#b49a00" stroke-width="1">
-            <path v-for="i in 5" :key="i" class="bintang" :d="`M${1312 + (i - 1) * 13} 356 l2.6 5.2 5.7 .8 -4.1 4 1 5.7 -5.2 -2.7 -5.2 2.7 1 -5.7 -4.1 -4 5.7 -.8Z`" />
+          <g fill="#f1cf07" stroke="#b49a00" stroke-width="0.8" stroke-linejoin="round">
+            <g v-for="i in 5" :key="i" :transform="`translate(${1342 + (i - 3) * 12} 360)`">
+              <path class="bintang" d="M0 -5 L1.5 -1.8 L4.8 -1.5 L2.3 0.9 L3 4.2 L0 2.5 L-3 4.2 L-2.3 0.9 L-4.8 -1.5 L-1.5 -1.8Z" />
+            </g>
           </g>
           <rect x="1317" y="388" width="50" height="16" rx="8" fill="#12913e" />
           <text x="1342" y="399.5" text-anchor="middle" font-size="8" font-weight="800" fill="#fff" font-family="Plus Jakarta Sans, sans-serif">Kirim</text>
