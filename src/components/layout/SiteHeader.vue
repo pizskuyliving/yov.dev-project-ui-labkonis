@@ -7,6 +7,8 @@ import { menu } from '@/data/site'
 const route = useRoute()
 const open = ref(null) // label dropdown yang terbuka
 const mobileOpen = ref(false)
+const headerEl = ref(null)
+const drawerTop = ref(0) // posisi atas panel menu ponsel = tepi bawah header saat dibuka
 const scrolled = ref(false)
 let closeTimer = null
 
@@ -22,15 +24,25 @@ function onScroll() { scrolled.value = window.scrollY > 40 }
 function onDocClick(e) { if (!e.target.closest?.('[data-nav]')) open.value = null }
 
 watch(() => route.fullPath, () => { open.value = null; mobileOpen.value = false })
-watch(mobileOpen, (v) => document.body.classList.toggle('overflow-hidden', v))
+// Kunci scroll di <html> (bukan <body>): body yang diberi overflow:hidden berubah menjadi
+// wadah scroll sendiri karena <html> memakai overflow-x:clip, sehingga header sticky ikut hilang.
+function kunciScroll(v) { document.documentElement.style.overflow = v ? 'hidden' : '' }
+watch(mobileOpen, (v) => {
+  if (v && headerEl.value) drawerTop.value = Math.max(0, headerEl.value.getBoundingClientRect().bottom)
+  kunciScroll(v)
+})
+function onResize() { if (window.innerWidth >= 1280 && mobileOpen.value) mobileOpen.value = false }
 
 onMounted(() => {
   window.addEventListener('scroll', onScroll, { passive: true })
   document.addEventListener('keydown', onKey)
   document.addEventListener('click', onDocClick)
+  window.addEventListener('resize', onResize)
   onScroll()
 })
 onBeforeUnmount(() => {
+  kunciScroll(false)
+  window.removeEventListener('resize', onResize)
   window.removeEventListener('scroll', onScroll)
   document.removeEventListener('keydown', onKey)
   document.removeEventListener('click', onDocClick)
@@ -38,7 +50,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <header class="sticky top-0 z-50" :class="scrolled ? 'shadow-lembut' : ''">
+  <header ref="headerEl" class="sticky top-0 z-50" :class="scrolled ? 'shadow-lembut' : ''">
     <div class="relative bg-white">
       <div class="wrap-lebar flex h-[76px] items-center gap-3 lg:h-[84px]">
         <!-- Lencana logo: menggantung dari atas, garis emas, ujung bawah melengkung -->
@@ -121,7 +133,7 @@ onBeforeUnmount(() => {
 
     <!-- Menu ponsel -->
     <Transition name="drawer">
-      <div v-if="mobileOpen" id="menu-ponsel" class="absolute inset-x-0 top-full h-[calc(100dvh-90px)] overflow-y-auto border-t border-garis bg-white xl:hidden">
+      <div v-if="mobileOpen" id="menu-ponsel" class="fixed inset-x-0 bottom-0 overflow-y-auto overscroll-contain border-t border-garis bg-white xl:hidden" :style="{ top: `${drawerTop}px` }">
         <nav aria-label="Menu ponsel" class="wrap-lebar py-6">
           <ul class="divide-y divide-garis">
             <li v-for="item in menu" :key="item.label" class="py-1">
