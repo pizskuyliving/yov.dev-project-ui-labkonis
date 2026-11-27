@@ -78,7 +78,7 @@ onBeforeUnmount(() => {
                 @click.stop="toggle(item.label)"
               >
                 {{ item.label }}
-                <ChevronDown :size="16" :stroke-width="2.6" class="transition-transform duration-200" :class="open === item.label ? 'rotate-180' : ''" />
+                <ChevronDown :size="14" :stroke-width="2.6" class="transition-transform duration-200" :class="open === item.label ? 'rotate-180' : ''" />
               </button>
 
               <Transition name="dd">
@@ -101,10 +101,10 @@ onBeforeUnmount(() => {
         </nav>
 
         <div class="hidden shrink-0 items-center xl:flex">
-          <a href="/masuk" class="nav-link !normal-case !tracking-normal" title="Masuk Pemohon"><UserRound :size="18" :stroke-width="2.3" /><span class="hidden min-[1900px]:inline">Masuk Pemohon</span><span class="sr-only min-[1900px]:hidden">Masuk Pemohon</span></a>
-          <a href="/login" class="nav-link !normal-case !tracking-normal !text-tinta-soft" title="Masuk Petugas"><LogIn :size="18" :stroke-width="2.3" /><span class="hidden min-[1900px]:inline">Masuk Petugas</span><span class="sr-only min-[1900px]:hidden">Masuk Petugas</span></a>
+          <a href="/masuk" class="nav-link !normal-case !tracking-normal !text-[0.875rem]" title="Masuk Pemohon"><UserRound :size="18" :stroke-width="2.3" /><span class="hidden 2xl:inline">Masuk Pemohon</span><span class="sr-only 2xl:hidden">Masuk Pemohon</span></a>
+          <a href="/login" class="nav-link !normal-case !tracking-normal !text-[0.875rem] !text-tinta-soft" title="Masuk Petugas"><LogIn :size="18" :stroke-width="2.3" /><span class="hidden 2xl:inline">Masuk Petugas</span><span class="sr-only 2xl:hidden">Masuk Petugas</span></a>
         </div>
-        <a href="/ajukan" class="btn btn-emas hidden shrink-0 !px-4 !py-2.5 sm:inline-flex">Ajukan Pengujian <ArrowRight :size="18" :stroke-width="2.4" /></a>
+        <a href="/ajukan" class="btn btn-emas hidden shrink-0 !px-4 !py-2.5 !text-[0.875rem] sm:inline-flex">Ajukan Pengujian <ArrowRight :size="18" :stroke-width="2.4" /></a>
         <button
           type="button"
           class="grid size-11 shrink-0 place-items-center rounded-full border-2 border-hijau-900/15 text-hijau-900 xl:hidden"
@@ -156,7 +156,7 @@ onBeforeUnmount(() => {
 @reference "../../style.css";
 
 .nav-link {
-  @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-2 text-[0.88rem] font-extrabold uppercase tracking-[0.02em] text-hijau-900 transition-colors hover:bg-hijau-50 min-[1400px]:px-3 min-[1400px]:text-[0.95rem];
+  @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-[0.8125rem] font-bold uppercase tracking-[0.04em] text-hijau-900 transition-colors hover:bg-hijau-50 min-[1400px]:text-[0.875rem];
 }
 .nav-link.is-active,
 .nav-link.is-open {
