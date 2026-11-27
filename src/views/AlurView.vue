@@ -1,5 +1,5 @@
 <script setup>
-import { ArrowRight, Info, CircleCheck, CalendarClock, Download, FileText, FileCheck, CreditCard, Play } from 'lucide-vue-next'
+import { ArrowRight, Info, CircleCheck, CalendarClock, Download, FileText, FileCheck, CreditCard } from 'lucide-vue-next'
 import PageHero from '@/components/ui/PageHero.vue'
 import SectionHead from '@/components/ui/SectionHead.vue'
 import AlurScene from '@/components/alur/AlurScene.vue'
@@ -59,18 +59,22 @@ const langkahPemohon = [
         <div class="pita-songket-tipis mt-4 w-24" aria-hidden="true" />
         <p class="lead mt-4">Lihat ringkasan alur pengujian dari pengajuan sampai penyerahan LHU dalam video singkat yang dibuat khusus untuk LABKONIS.</p>
         <div class="mt-6 flex flex-wrap items-center gap-3">
-          <a href="#" class="btn btn-hijau"><Download :size="18" /> Unduh video</a>
+          <a href="/video/alur-pengujian.mp4" download="alur-pengujian-labkonis.mp4" class="btn btn-hijau"><Download :size="18" /> Unduh video</a>
           <span class="rounded-full border border-emas-500 bg-white px-3.5 py-2 text-sm font-bold text-hijau-900">9 tahap · ±48 detik</span>
         </div>
       </div>
-      <!-- Pemutar video: sumber video dipasang dari backend -->
+      <!-- Video alur pengujian dari paket klien (public/video) -->
       <div class="rounded-[24px] border-[3px] border-emas-500 bg-white p-2 shadow-angkat md:p-3">
-        <div class="relative grid aspect-video place-items-center overflow-hidden rounded-[16px] bg-hijau-900">
-          <img src="/img/infografis-alur.webp" alt="" aria-hidden="true" class="absolute inset-0 size-full object-cover opacity-30" />
-          <button type="button" class="relative grid size-16 place-items-center rounded-full bg-emas-500 text-hijau-950 shadow-angkat ring-8 ring-emas-500/30" aria-label="Putar video alur pengujian">
-            <Play :size="28" class="ml-1" />
-          </button>
-        </div>
+        <video
+          class="block aspect-video w-full rounded-[16px] bg-hijau-900"
+          controls
+          playsinline
+          preload="none"
+          poster="/video/alur-pengujian-poster.webp"
+          aria-label="Video alur pengujian LABKONIS, 9 tahap, sekitar 48 detik"
+        >
+          <source src="/video/alur-pengujian.mp4" type="video/mp4" />
+        </video>
       </div>
     </div>
   </section>

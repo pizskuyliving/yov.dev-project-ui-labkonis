@@ -1,5 +1,5 @@
 <script setup>
-import { ArrowRight, Search, ShieldCheck, Leaf, MapPin, Quote, ImageIcon, ChevronRight, ArrowUpRight, UserRound, Landmark } from 'lucide-vue-next'
+import { ArrowRight, Search, ShieldCheck, Leaf, MapPin, Quote, ImageIcon, ChevronRight, ArrowUpRight, UserRound } from 'lucide-vue-next'
 import PageHero from '@/components/ui/PageHero.vue'
 import AppIcon from '@/components/ui/AppIcon.vue'
 import { akreditasi, layanan, layananFooter, galeri, kontak } from '@/data/site'
@@ -112,7 +112,7 @@ const dua = (n) => String(n).padStart(2, '0')
   <section id="sekilas" class="seksi scroll-mt-28">
     <div class="wrap grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
       <figure class="relative overflow-hidden rounded-[24px] bg-hijau-950 shadow-angkat">
-        <img src="/img/foto-autoklaf.webp" alt="Pengujian dan pengambilan sampel di laboratorium" class="aspect-[5/4] w-full object-cover" />
+        <img src="/img/galeri/galeri-02.webp" alt="Petugas mengoperasikan autoklaf di laboratorium" width="1280" height="720" class="aspect-[5/4] w-full object-cover object-[45%_50%]" />
         <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-hijau-950/90 to-transparent p-5 pt-16">
           <span class="eyebrow block !text-emas-400">Labakon</span>
           <span class="font-bold text-white">Pengujian dan pengambilan sampel</span>
@@ -186,7 +186,7 @@ const dua = (n) => String(n).padStart(2, '0')
       <div class="mx-auto mt-10 max-w-4xl">
         <div class="flex flex-col gap-3 rounded-2xl border border-hijau-200 bg-hijau-50 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
           <div class="flex items-center gap-3">
-            <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-hijau-800 text-emas-400"><Landmark :size="20" /></span>
+            <span class="grid size-14 shrink-0 place-items-center rounded-xl border border-hijau-200 bg-white p-1.5"><img src="/img/logo-riau.png" alt="Lambang Provinsi Riau" width="243" height="320" class="size-full object-contain" /></span>
             <span>
               <span class="block text-xs font-extrabold uppercase tracking-[0.1em] text-hijau-800">Dinas PUPRPKPP Provinsi Riau</span>
               <span class="block text-sm text-tinta-soft">Pekerjaan Umum, Penataan Ruang, Perumahan, Kawasan Permukiman dan Pertanahan</span>
@@ -291,7 +291,7 @@ const dua = (n) => String(n).padStart(2, '0')
       </div>
       <ul class="mt-10 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
         <li v-for="g in galeri.slice(0, 4)" :key="g.judul" class="group relative overflow-hidden rounded-[20px] bg-hijau-900">
-          <img :src="g.src" :alt="g.judul" class="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+          <img :src="g.kecil" :alt="g.judul" width="560" height="315" loading="lazy" class="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105" />
           <div class="absolute inset-0 bg-gradient-to-t from-hijau-950/90 to-transparent" />
           <p class="absolute inset-x-0 bottom-0 p-3 text-sm font-bold md:p-4">{{ g.judul }}</p>
         </li>

@@ -149,10 +149,16 @@ export const faq = [
   { q: 'Apakah sampel bisa diambil petugas?', a: 'Bisa, untuk layanan yang memerlukan pengambilan di lokasi. Jadwal dan petugas akan diatur oleh Koordinator Teknis.' },
 ]
 
-// Galeri: 8 foto di situs asli; placeholder dari tangkapan layar sampai foto asli tersedia
-const fotoGaleri = ['/img/foto-spektro.webp', '/img/dok-2.webp', '/img/dok-3.webp', '/img/dok-4.webp', '/img/foto-autoklaf.webp', '/img/dok-1.webp', '/img/foto-penetrasi-aspal.webp', '/img/foto-spektro.webp']
-export const galeri = fotoGaleri.map((src, i) => ({
-  src,
-  judul: `Dokumentasi Laboratorium ${i + 1}`,
-  ket: 'Dokumentasi kegiatan pengujian dan pelayanan laboratorium.',
-}))
+// Galeri: 14 foto dari Galeri Kegiatan situs asli (public/img/galeri, 1280px + versi kecil 560px)
+export const galeri = Array.from({ length: 14 }, (_, i) => {
+  const no = String(i + 1).padStart(2, '0')
+  return {
+    src: `/img/galeri/galeri-${no}.webp`,
+    kecil: `/img/galeri/galeri-${no}-kecil.webp`,
+    judul: `Dokumentasi Laboratorium ${i + 1}`,
+    ket: 'Dokumentasi kegiatan pengujian dan pelayanan laboratorium.',
+  }
+})
+
+// Beranda menampilkan 8 foto pertama (penghitung "01 — 08" di situs asli)
+export const galeriBeranda = galeri.slice(0, 8)

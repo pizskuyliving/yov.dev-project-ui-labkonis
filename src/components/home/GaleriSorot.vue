@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, watch } from 'vue'
 import { ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-vue-next'
-import { galeri } from '@/data/site'
+import { galeriBeranda as galeri } from '@/data/site'
 
 const aktif = ref(0)
 const item = computed(() => galeri[aktif.value])
@@ -19,7 +19,7 @@ watch(aktif, () => daftar.value?.scrollTo({ left: 0, behavior: 'smooth' }))
   <div class="grid grid-cols-1 gap-5 lg:grid-cols-[1.15fr_1fr]">
     <figure class="relative aspect-[4/3] min-w-0 overflow-hidden rounded-[24px] bg-hijau-950 lg:aspect-auto lg:min-h-[400px]">
       <Transition name="fade" mode="out-in">
-        <img :key="aktif" :src="item.src" :alt="item.judul" class="absolute inset-0 size-full object-cover" />
+        <img :key="aktif" :src="item.src" :alt="item.judul" width="1280" height="720" class="absolute inset-0 size-full object-cover" />
       </Transition>
       <div class="absolute inset-0 bg-gradient-to-t from-hijau-950/90 via-hijau-950/10 to-transparent" />
       <figcaption class="absolute inset-x-0 bottom-0 p-5 md:p-7">

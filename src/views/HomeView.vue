@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import {
   ArrowRight, Search, ShieldCheck, Award, Landmark, Droplets, Mountain, Building2, MapPin,
   BookOpen, Users, Handshake, Plus, Lock,
@@ -10,6 +10,24 @@ import { layanan, akreditasi, faq } from '@/data/site'
 
 const ikonLayanan = { air: Droplets, tanah: Mountain, bangunan: Building2, sampel: MapPin }
 const faqBuka = ref(-1)
+
+/* Hero: dua foto bergantian seperti situs asli (berhenti saat kursor di atas foto) */
+const heroMedia = [
+  { src: '/img/foto-penetrasi-aspal.webp', alt: 'Petugas menuang aspal ke cawan uji penetrasi di UPT Laboratorium Bahan Konstruksi', label: 'Uji Penetrasi Aspal', posisi: '50% 62%' },
+  { src: '/img/foto-detail-aspal.webp', alt: 'Detail proses penuangan sampel aspal dalam pengujian laboratorium', label: 'Detail Pengujian Aspal', posisi: '50% 50%' },
+]
+const heroAktif = ref(0)
+const heroItem = computed(() => heroMedia[heroAktif.value])
+let heroTimer = null
+const heroJalan = () => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  heroBerhenti()
+  heroTimer = setInterval(() => (heroAktif.value = (heroAktif.value + 1) % heroMedia.length), 7000)
+}
+const heroBerhenti = () => clearInterval(heroTimer)
+const heroPilih = (i) => { heroAktif.value = i; heroJalan() }
+onMounted(heroJalan)
+onBeforeUnmount(heroBerhenti)
 
 const nilai = [
   { ikon: BookOpen, judul: 'Warisan', teks: 'Motif anyaman dan warna Riau sebagai bahasa visual yang dikurasi bersama perajin lokal.' },
@@ -49,14 +67,30 @@ const nilai = [
           <span class="absolute -top-7 left-1/2 z-10 grid size-14 -translate-x-1/2 place-items-center rounded-full border-[3px] border-emas-500 bg-white shadow-lembut">
             <img src="/img/logo-ikon.webp" alt="" class="size-9" />
           </span>
-          <!-- Foto utuh tanpa tertutup teks; aksi penuangan aspal berada di tengah bingkai -->
-          <div class="aspect-square overflow-hidden rounded-t-[188px] bg-hijau-950">
-            <img src="/img/foto-penetrasi-aspal.webp" alt="Petugas menuang aspal ke cawan uji penetrasi di UPT Laboratorium Bahan Konstruksi" width="880" height="880" class="size-full object-cover object-[50%_62%]" />
+          <!-- Foto utuh tanpa tertutup teks; dua foto bergantian, aksi pengujian di tengah bingkai -->
+          <div class="relative aspect-square overflow-hidden rounded-t-[188px] bg-hijau-950" @mouseenter="heroBerhenti" @mouseleave="heroJalan">
+            <Transition name="hero-fade">
+              <img :key="heroItem.src" :src="heroItem.src" :alt="heroItem.alt" width="880" height="880" class="absolute inset-0 size-full object-cover" :style="{ objectPosition: heroItem.posisi }" />
+            </Transition>
           </div>
-          <div class="anyaman rounded-b-[14px] bg-hijau-900 px-5 py-4">
-            <p class="eyebrow !text-emas-400">Dokumentasi Laboratorium</p>
-            <p class="mt-1 font-display text-lg leading-snug text-white sm:text-xl">Pengujian yang teliti, hasil yang dapat dilacak.</p>
-            <p class="mt-1 text-xs text-hijau-100/80">Detail Pengujian Aspal · UPT Laboratorium Bahan Konstruksi</p>
+          <div class="anyaman flex items-end justify-between gap-3 rounded-b-[14px] bg-hijau-900 px-5 py-4">
+            <div class="min-w-0">
+              <p class="eyebrow !text-emas-400">Dokumentasi Laboratorium</p>
+              <p class="mt-1 font-display text-lg leading-snug text-white sm:text-xl">Pengujian yang teliti, hasil yang dapat dilacak.</p>
+              <p class="mt-1 text-xs text-hijau-100/80" aria-live="polite">{{ heroItem.label }} · UPT Laboratorium Bahan Konstruksi</p>
+            </div>
+            <div class="flex shrink-0 gap-1.5 pb-1" role="group" aria-label="Pilih foto">
+              <button
+                v-for="(m, i) in heroMedia"
+                :key="m.src"
+                type="button"
+                class="h-2 rounded-full transition-all duration-300"
+                :class="i === heroAktif ? 'w-6 bg-emas-500' : 'w-2 bg-white/40 hover:bg-white/70'"
+                :aria-label="`Tampilkan foto ${m.label}`"
+                :aria-pressed="i === heroAktif"
+                @click="heroPilih(i)"
+              />
+            </div>
           </div>
         </div>
         <p class="mt-4 text-center">
@@ -100,7 +134,7 @@ const nilai = [
       <figure class="overflow-hidden rounded-[24px] border-[3px] border-emas-500 bg-white p-2 shadow-lembut md:p-3">
         <!-- Di ponsel infografis tetap berukuran terbaca dan bisa digeser ke samping -->
         <div class="overflow-x-auto rounded-[16px] [scrollbar-width:thin] md:overflow-visible" tabindex="0" aria-label="Infografis alur pelayanan, geser untuk melihat semua tahap">
-          <img src="/img/infografis-alur.webp" alt="Infografis alur pelayanan laboratorium: sembilan tahap dari pengajuan permohonan sampai survei kepuasan pelanggan, dengan Jalur A dan Jalur B untuk sampel." class="w-full min-w-[760px] rounded-[16px] md:min-w-0" />
+          <img src="/img/infografis-alur-pelayanan.webp" width="1672" height="941" alt="Infografis alur pelayanan laboratorium: sembilan tahap dari pengajuan permohonan sampai survei kepuasan pelanggan, dengan Jalur A dan Jalur B untuk sampel." class="w-full min-w-[760px] rounded-[16px] md:min-w-0" />
         </div>
       </figure>
       <div class="mt-6 flex justify-end">
@@ -205,3 +239,8 @@ const nilai = [
     </div>
   </section>
 </template>
+
+<style scoped>
+.hero-fade-enter-active, .hero-fade-leave-active { transition: opacity 0.8s ease; }
+.hero-fade-enter-from, .hero-fade-leave-to { opacity: 0; }
+</style>
