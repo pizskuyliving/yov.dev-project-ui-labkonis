@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+/* =========================================================
+   Token warna & huruf — nuansa Melayu Riau
+   hijau daun · emas lancang · merah tenun · gading
+   ========================================================= */
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Young Serif", ui-serif, Georgia, serif;
+
+  --color-hijau-950: #0b2a18;
+  --color-hijau-900: #14532d;
+  --color-hijau-800: #186335;
+  --color-hijau-700: #1e7a3c;
+  --color-hijau-600: #2a8f4a;
+  --color-hijau-200: #c4e0c9;
+  --color-hijau-100: #e3f0e5;
+  --color-hijau-50: #f1f7f1;
+
+  --color-emas-700: #946e04;
+  --color-emas-600: #b98a05;
+  --color-emas-500: #e2a90a;
+  --color-emas-400: #f2c230;
+  --color-emas-200: #f8e29a;
+  --color-emas-100: #fbefc5;
+
+  --color-merah-800: #6f1c10;
+  --color-merah-700: #8f2414;
+  --color-merah-600: #b3301b;
+  --color-merah-100: #f8e1dc;
+
+  --color-gading: #fbf6e9;
+  --color-gading-200: #f3ead2;
+  --color-gading-300: #e9dbb6;
+
+  --color-tinta: #16241c;
+  --color-tinta-soft: #4a5a50;
+  --color-tinta-muted: #6f7d74;
+  --color-garis: #e4dcc6;
+
+  --shadow-lembut: 0 1px 2px rgb(22 36 28 / 0.05), 0 8px 24px -12px rgb(22 36 28 / 0.18);
+  --shadow-angkat: 0 2px 4px rgb(22 36 28 / 0.06), 0 22px 44px -18px rgb(22 36 28 / 0.35);
+
+  --animate-denyut: denyut 2s ease-out infinite;
+  @keyframes denyut {
+    0% { transform: scale(1); opacity: 0.7; }
+    100% { transform: scale(2.2); opacity: 0; }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-white font-sans text-tinta antialiased;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible {
+    outline: 3px solid var(--color-emas-500);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  ::selection { background: var(--color-emas-200); color: var(--color-tinta); }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1200px] px-5 md:px-8; }
+
+  .skip-link {
+    @apply sr-only;
+  }
+  .skip-link:focus {
+    @apply not-sr-only fixed left-4 top-4 z-[100] rounded-lg bg-emas-500 px-4 py-2 font-bold text-tinta;
+  }
+
+  /* Judul berhuruf serif */
+  .judul-1 { @apply font-display text-[2.6rem] leading-[1.05] tracking-[-0.01em] md:text-[3.6rem]; }
+  .judul-2 { @apply font-display text-[2rem] leading-[1.1] md:text-[2.6rem]; }
+  .judul-3 { @apply font-display text-[1.35rem] leading-snug md:text-[1.5rem]; }
+  .lead { @apply text-[1.075rem] leading-relaxed text-tinta-soft; }
+
+  /* Tombol */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-[0.95rem] font-bold transition-colors duration-200;
+  }
+  /* Pakai bersama: class="btn btn-emas" */
+  .btn-emas { @apply bg-emas-500 text-hijau-950 hover:bg-emas-400; }
+  .btn-hijau { @apply bg-hijau-900 text-white hover:bg-hijau-800; }
+  .btn-garis { @apply border-2 border-hijau-900/15 bg-white text-hijau-900 hover:border-hijau-900/40; }
+  .btn-garis-terang { @apply border-2 border-white/30 text-white hover:border-white/70; }
+
+  /* Pita songket: deret pucuk rebung emas di atas hijau tua */
+  .pita-songket {
+    height: 14px;
+    background-color: var(--color-hijau-950);
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Cpath d='M0 14 L7 2 L14 14 L21 2 L28 14' fill='none' stroke='%23E2A90A' stroke-width='2'/%3E%3Cpath d='M7 14 L7 9 M21 14 L21 9' stroke='%23E2A90A' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-position: center bottom;
+  }
+  .pita-songket-tipis {
+    height: 8px;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8' viewBox='0 0 16 8'%3E%3Cpath d='M0 8 L4 1 L8 8 L12 1 L16 8' fill='none' stroke='%23E2A90A' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+  }
+
+  /* Tekstur anyaman halus untuk latar gelap */
+  .anyaman {
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M20 4 L36 20 L20 36 L4 20 Z' fill='none' stroke='%23E2A90A' stroke-opacity='0.09' stroke-width='1'/%3E%3Cpath d='M20 13 L27 20 L20 27 L13 20 Z' fill='%23E2A90A' fill-opacity='0.05'/%3E%3C/svg%3E");
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
