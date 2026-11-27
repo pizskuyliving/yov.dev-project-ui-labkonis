@@ -101,8 +101,8 @@ onBeforeUnmount(() => {
         </nav>
 
         <div class="hidden shrink-0 items-center xl:flex">
-          <a href="/masuk" class="nav-link !normal-case !tracking-normal" title="Masuk Pemohon"><UserRound :size="18" :stroke-width="2.3" /><span class="hidden min-[1500px]:inline">Masuk Pemohon</span><span class="sr-only min-[1500px]:hidden">Masuk Pemohon</span></a>
-          <a href="/login" class="nav-link !normal-case !tracking-normal !text-tinta-soft" title="Masuk Petugas"><LogIn :size="18" :stroke-width="2.3" /><span class="hidden min-[1500px]:inline">Masuk Petugas</span><span class="sr-only min-[1500px]:hidden">Masuk Petugas</span></a>
+          <a href="/masuk" class="nav-link !normal-case !tracking-normal" title="Masuk Pemohon"><UserRound :size="18" :stroke-width="2.3" /><span class="hidden min-[1900px]:inline">Masuk Pemohon</span><span class="sr-only min-[1900px]:hidden">Masuk Pemohon</span></a>
+          <a href="/login" class="nav-link !normal-case !tracking-normal !text-tinta-soft" title="Masuk Petugas"><LogIn :size="18" :stroke-width="2.3" /><span class="hidden min-[1900px]:inline">Masuk Petugas</span><span class="sr-only min-[1900px]:hidden">Masuk Petugas</span></a>
         </div>
         <a href="/ajukan" class="btn btn-emas hidden shrink-0 !px-4 !py-2.5 sm:inline-flex">Ajukan Pengujian <ArrowRight :size="18" :stroke-width="2.4" /></a>
         <button
