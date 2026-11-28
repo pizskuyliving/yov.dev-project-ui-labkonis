@@ -48,7 +48,7 @@
             <div class="relative rounded-t-[200px] border-[3px] border-emas-500 bg-white p-3 shadow-angkat">
               <!-- Foto utuh tanpa tertutup teks; media bergantian, berhenti saat kursor di atasnya -->
               <div
-                class="relative aspect-square overflow-hidden rounded-b-[14px] rounded-t-[188px] bg-hijau-950"
+                class="relative aspect-[3/4] overflow-hidden rounded-b-[14px] rounded-t-[188px] bg-hijau-950"
                 @mouseenter="pauseHeroMedia"
                 @mouseleave="resumeHeroMedia"
               >
