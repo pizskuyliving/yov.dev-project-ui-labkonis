@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="80" viewBox="0 0 320 80" fill="none">
+  <g stroke="#D4A843" stroke-width="1.2" opacity=".5" fill="none">
+    <path d="M0 54c24-24 48-24 72 0s48 24 72 0 48-24 72 0 48 24 72 0 48-24 72 0"/>
+    <path d="M0 66c24-16 48-16 72 0s48 16 72 0 48-16 72 0 48 16 72 0 48-16 72 0" opacity=".55"/>
+  </g>
+  <g stroke="#2F6B4F" stroke-width="1" opacity=".25" fill="none">
+    <path d="M0 42c24-12 48-12 72 0s48 12 72 0 48-12 72 0 48 12 72 0 48-12 72 0"/>
+  </g>
+</svg>

@@ -1,0 +1,1496 @@
+/* Huruf portal publik (Young Serif + Plus Jakarta Sans). Harus berada paling atas. */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Young+Serif&display=swap');
+@import 'tailwindcss';
+
+@source '../index.html';
+@source './**/*.{vue,js,ts,jsx,tsx}';
+
+@theme {
+    --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', monospace;
+
+    /* Brand Tokens — Riau Melayu Modern 2026 (docs/KONSEP-DESAIN-LANDING-DASHBOARD-LABKONIS.md) */
+    --color-primary: #7A1F2B;
+    --color-primary-dark: #57141D;
+    --color-primary-light: #9A3040;
+    --color-accent: #D4A843;
+    --color-accent-light: #E8C872;
+    --color-accent-dark: #B78A2E;
+
+    /* Aksen Riau */
+    --color-riau-maroon: #7A1F2B;
+    --color-riau-maroon-deep: #57141D;
+    --color-riau-gold: #D4A843;
+    --color-riau-gold-soft: #F0D9A3;
+    --color-riau-green: #2F6B4F;
+    --color-riau-green-deep: #18332B;
+    --color-riau-blue: #1F6FA8;
+    --color-riau-orange: #D96C2C;
+    --color-riau-ivory: #FAF7F0;
+    --color-riau-sand: #F3EDE2;
+    --color-riau-line: #E2D7C6;
+    --color-riau-ink: #1F2933;
+    --color-riau-muted: #5B6770;
+
+    /* Pemprov Riau Blue Palette */
+    --color-blue-50: #EFF6FF;
+    --color-blue-100: #DBEAFE;
+    --color-blue-200: #BFDBFE;
+    --color-blue-300: #93C5FD;
+    --color-blue-400: #60A5FA;
+    --color-blue-500: #3B82F6;
+    --color-blue-600: #2563EB;
+    --color-blue-700: #1D4ED8;
+    --color-blue-800: #1E40AF;
+    --color-blue-900: #1E3A8A;
+    
+    /* Yellow/Gold Accent */
+    --color-gold-50: #FFFBEB;
+    --color-gold-100: #FEF3C7;
+    --color-gold-200: #FDE68A;
+    --color-gold-300: #FCD34D;
+    --color-gold-400: #FBBF24;
+    --color-gold-500: #F59E0B;
+    --color-gold-600: #D97706;
+    
+    /* Slate Neutral */
+    --color-slate-50: #F8FAFC;
+    --color-slate-100: #F1F5F9;
+    --color-slate-200: #E2E8F0;
+    --color-slate-300: #CBD5E1;
+    --color-slate-400: #94A3B8;
+    --color-slate-500: #64748B;
+    --color-slate-600: #475569;
+    --color-slate-700: #334155;
+    --color-slate-800: #1E293B;
+    --color-slate-900: #0F172A;
+
+    /* ------------------------------------------------------------------
+       Token tampilan backoffice.
+
+       Portal petugas memakai satu warna aksen (navy), satu garis, dan satu
+       ketebalan. Warna semantik hanya dipakai pada status, bukan pada kartu
+       atau tombol. Ini yang membuat layar tenang dan mudah dibaca.
+    ------------------------------------------------------------------ */
+    --color-ui-bg: #F5F7FA;
+    --color-ui-surface: #FFFFFF;
+    --color-ui-line: #E5E7EB;
+    --color-ui-line-strong: #D1D5DB;
+    --color-ui-ink: #1F2937;
+    --color-ui-muted: #667085;
+    --color-ui-faint: #98A2B3;
+    --color-ui-navy: #18332B;
+    --color-ui-navy-hover: #244A3D;
+    --color-ui-gold: #D4A843;
+}
+
+/* Core Base */
+html {
+    scroll-behavior: smooth;
+    /*
+     * Skala huruf dasar.
+     *
+     * Seluruh ukuran teks dan jarak di aplikasi memakai rem, bukan
+     * campuran px dan rem. Karena itu satu nilai di sini mengecilkan
+     * seluruh halaman secara konsisten, termasuk dashboard, formulir,
+     * tabel, dan portal publik.
+     *
+     * 80% menghasilkan dasar 12,8 px: rapat seperti panel admin,
+     * tetapi tetap terbaca. Bila pengguna memperbesar halaman lewat
+     * browser, kembalikan zoom browser ke 100% lebih dulu.
+     */
+    font-size: 80%;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--color-riau-ivory);
+    color: var(--color-riau-ink);
+    min-height: 100dvh;
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Judul memakai Inter agar seluruh aplikasi ringan dan konsisten. */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    font-weight: 600;
+}
+
+/* ------------------------------------------------------------------
+   Lenis smooth scroll (momentum scrolling)
+   https://github.com/darkroomengineering/lenis
+------------------------------------------------------------------ */
+html.lenis,
+html.lenis body {
+    height: auto;
+}
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+    overflow: hidden;
+}
+.lenis.lenis-smooth iframe {
+    pointer-events: none;
+}
+
+/* Tabel daftar: padding sel lebih rapat agar kolom tindakan tidak terpotong. */
+.tabel-rapat th {
+    padding: 0.65rem 0.8rem;
+}
+.tabel-rapat td {
+    padding: 0.8rem 0.8rem;
+}
+
+/* ------------------------------------------------------------------
+   Daftar ringkas — satu baris per butir.
+
+   Daftar panjang lebih mudah dipindai bila tiap butir hanya setinggi
+   satu baris. Keterangan kedua yang tadinya bertumpuk di bawah judul
+   (nomor telepon, tanggal, satuan, dan sejenisnya) tidak ditampilkan di
+   daftar; hal itu sudah tersedia di halaman detail masing-masing. Setiap
+   sel yang terpotong tetap diberi atribut title oleh DataTable sehingga
+   teks utuhnya muncul saat kursor diarahkan.
+------------------------------------------------------------------ */
+.tabel-rapat--ringkas th {
+    padding: 0.5rem 0.7rem;
+    white-space: nowrap;
+}
+.tabel-rapat--ringkas td {
+    padding: 0.5rem 0.7rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    /* Lebar dibatasi supaya seluruh kolom — termasuk tombol tindakan di
+       ujung kanan — tetap muat tanpa gulir mendatar. Teks yang terpotong
+       dapat dibaca utuh lewat atribut title atau di halaman detail.
+       14rem cukup untuk alamat email dan nama instansi yang umum. */
+    max-width: 14rem;
+}
+
+/* Di layar kecil kolom dibatasi lebih pendek. Tanpa ini, tabel bergeser
+   lebih jauh dari yang perlu — dan di HP setiap piksel lebar berarti. */
+@media (max-width: 640px) {
+    .tabel-rapat--ringkas td {
+        max-width: 10rem;
+    }
+}
+
+/* Kolom tindakan di ujung kanan tidak boleh dipangkas: tombolnya harus
+   selalu utuh dan dapat diklik. */
+.tabel-rapat--ringkas tbody td:last-child {
+    max-width: none;
+    overflow: visible;
+}
+
+/* Keterangan kedua di dalam satu sel tidak ikut ditampilkan — baik yang
+   berupa paragraf kedua, maupun paragraf yang menyusul tautan/ikon. */
+.tabel-rapat--ringkas tbody td > :first-child ~ p,
+.tabel-rapat--ringkas tbody td p ~ p {
+    display: none;
+}
+
+/* Baris yang punya tautan dapat diklik seluruhnya. */
+.tabel-rapat--ringkas tbody tr.baris-klik {
+    cursor: pointer;
+}
+.tabel-rapat--ringkas tbody tr.baris-klik:hover {
+    background-color: #F1F5F9;
+}
+.tabel-rapat--ringkas tbody tr.baris-klik:focus-within {
+    background-color: #F1F5F9;
+}
+
+/* Scrollbar tipis untuk sidebar menu. */
+.custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+}
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.35);
+    border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.6);
+}
+
+/* Slider horizontal tanpa scrollbar terlihat (galeri portal). */
+.no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+/* ------------------------------------------------------------------
+   Reveal-on-scroll
+   Elements opt in with data-reveal="up|down|left|right|fade|scale"
+   and become visible once the .is-visible class is added.
+------------------------------------------------------------------ */
+/* Kept in @layer base so Tailwind utilities (hover transforms, shadows)
+   can still win once the element has finished revealing.
+
+   GSAP owns the animation itself — these rules only provide the pre-reveal
+   state so nothing flashes before the ScrollTrigger fires, plus a safe
+   fallback for the reduced-motion / no-JS path. */
+@layer base {
+    [data-reveal] {
+        opacity: 0;
+        will-change: opacity, transform;
+    }
+    [data-reveal='up'] { transform: translate3d(0, 34px, 0); }
+    [data-reveal='down'] { transform: translate3d(0, -34px, 0); }
+    [data-reveal='left'] { transform: translate3d(38px, 0, 0); }
+    [data-reveal='right'] { transform: translate3d(-38px, 0, 0); }
+    [data-reveal='fade'] { transform: none; }
+    [data-reveal='scale'] { transform: scale(0.94); }
+    [data-reveal='blur'] { transform: translate3d(0, 22px, 0); filter: blur(8px); }
+    [data-reveal='rule'] { transform: scaleX(0); transform-origin: left center; }
+
+    [data-reveal].is-visible {
+        opacity: 1;
+        transform: none;
+        filter: none;
+        will-change: auto;
+    }
+}
+
+/* Editorial rules grow in from the left when revealed */
+.rule-accent {
+    transform-origin: left center;
+}
+
+/* ------------------------------------------------------------------
+   Hero backdrop (photo + gradient + WebGL canvas)
+------------------------------------------------------------------ */
+.hero-photo {
+    background-size: cover;
+    background-position: center;
+    opacity: 0.34;
+    filter: saturate(0.75) contrast(1.05);
+}
+.hero-photo-mask {
+    background:
+        radial-gradient(120% 90% at 18% 22%, rgba(30, 58, 138, 0.35) 0%, rgba(30, 58, 138, 0.92) 55%, #1e3a8a 100%),
+        linear-gradient(to bottom, rgba(23, 46, 109, 0.55) 0%, rgba(30, 58, 138, 0.9) 70%, #1e3a8a 100%);
+}
+
+/* Scroll progress bar driven by ScrollTrigger */
+.scroll-progress {
+    transform-origin: left center;
+    transform: scaleX(0);
+}
+
+/* Utility: thin gold rule used as an editorial divider */
+.rule-accent {
+    width: 56px;
+    height: 3px;
+    border-radius: 9999px;
+    background-color: var(--color-accent);
+}
+
+/* Utility: subtle engineering grid for dark hero surfaces */
+.bg-grid-dark {
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+    background-size: 56px 56px;
+}
+
+/* ------------------------------------------------------------------
+   CIRI KHAS LABKONIS
+
+   Bahasanya diambil dari alat ukur laboratorium: penanda, garis skala,
+   dan angka monospace dengan garis dasar emas. Dipakai konsisten di
+   seluruh portal supaya halaman langsung dikenali sebagai milik
+   laboratorium bahan konstruksi.
+------------------------------------------------------------------ */
+
+/* Label bagian berpenanda emas — seperti label spesimen di lab */
+.kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+.kicker::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 1px;
+    background-color: var(--color-accent);
+    flex-shrink: 0;
+}
+
+/* Nomor urut bagian: memberi urutan yang terbaca pada halaman panjang */
+.kicker-nomor {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-accent-dark);
+}
+
+/* Angka hasil ukur: monospace + garis skala emas di bawahnya */
+.angka-ukur {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    padding-bottom: 0.35rem;
+    background-image: linear-gradient(
+        to right,
+        var(--color-accent) 0,
+        var(--color-accent) 2.5rem,
+        rgba(148, 163, 184, 0.35) 2.5rem,
+        rgba(148, 163, 184, 0.35) 100%
+    );
+    background-repeat: no-repeat;
+    background-size: 100% 2px;
+    background-position: left bottom;
+}
+
+/* Kartu bergaya gambar teknik: sudut atas-kiri ditandai */
+.kartu-teknis {
+    position: relative;
+}
+.kartu-teknis::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-top: 2px solid var(--color-primary);
+    border-left: 2px solid var(--color-primary);
+    border-top-left-radius: 1rem;
+    pointer-events: none;
+}
+.kartu-teknis--emas::before {
+    border-color: var(--color-accent);
+}
+
+/* Rel alur layanan: jalur terisi yang tumbuh mengikuti posisi gulir */
+.garis-kemajuan {
+    transform: scaleY(0);
+    transform-origin: top center;
+}
+@media (prefers-reduced-motion: reduce) {
+    .garis-kemajuan {
+        transform: none;
+    }
+}
+
+/* Garis skala: deret tanda pendek, dipakai sebagai pembatas bagian */
+.garis-skala {
+    height: 0.5rem;
+    background-image: repeating-linear-gradient(
+        to right,
+        rgba(148, 163, 184, 0.5) 0,
+        rgba(148, 163, 184, 0.5) 1px,
+        transparent 1px,
+        transparent 0.5rem
+    );
+}
+
+/* Versi untuk latar gelap */
+.garis-skala--terang {
+    background-image: repeating-linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0.3) 0,
+        rgba(255, 255, 255, 0.3) 1px,
+        transparent 1px,
+        transparent 0.5rem
+    );
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Surface System */
+.surface-card {
+    background-color: #ffffff;
+    border: 1px solid #E2E8F0;
+    border-radius: 0.5rem;
+}
+
+.surface-panel {
+    background-color: #ffffff;
+    border: 1px solid #E2E8F0;
+}
+
+.surface-inset {
+    background-color: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 0.5rem;
+}
+
+/* Button Active States */
+button:active:not(:disabled),
+a.btn:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+/* Angka tabular agar kolom angka rapi dan mudah dibandingkan */
+table,
+.tnum {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Fokus keyboard yang jelas dan konsisten */
+:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: #F1F5F9;
+}
+::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
+    border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #94A3B8;
+}
+
+/* Status Badge System */
+.badge-success { background:#ECFDF5; color:#047857; border-color:#A7F3D0; }
+.badge-warning { background:#FFFBEB; color:#92400E; border-color:#FDE68A; }
+.badge-danger { background:#FEF2F2; color:#B91C1C; border-color:#FECDD3; }
+.badge-info { background:#F0F9FF; color:#0369A1; border-color:#BAE6FD; }
+.badge-neutral { background:#F1F5F9; color:#475569; border-color:#CBD5E1; }
+
+/* Form Input System */
+.form-input-base {
+    width: 100%;
+    padding: 0.625rem 0.875rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    background-color: #ffffff;
+    border: 1px solid #CBD5E1;
+    color: #1E293B;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+.form-input-base:focus {
+    outline: none;
+    border-color: #2563EB;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+}
+.form-input-base::placeholder {
+    color: #94A3B8;
+}
+.form-input-base:disabled {
+    background-color: #F8FAFC;
+    color: #94A3B8;
+    cursor: not-allowed;
+}
+
+/* Sidebar Nav States */
+.nav-item-active {
+    background-color: #F3EDE2;
+    color: #7A1F2B;
+    border: 1px solid #E2D7C6;
+}
+.nav-item-default {
+    color: #5B6770;
+}
+.nav-item-default:hover {
+    background-color: #F3EDE2;
+    color: #1F2933;
+}
+
+/* ------------------------------------------------------------------
+   LAPISAN TAMPILAN BACKOFFICE
+
+   Halaman petugas dibangun dari beberapa pola yang berulang: kotak putih,
+   satu garis pemisah, dan teks kecil. Tiga kelas di bawah ini menjadi
+   dasar semua kartu di area setelah login.
+------------------------------------------------------------------ */
+.ui-card {
+    background-color: var(--color-ui-surface);
+    border: 1px solid var(--color-ui-line);
+    border-radius: 0.875rem;
+    box-shadow: 0 1px 2px rgba(31, 41, 51, 0.03);
+}
+
+.ui-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.875rem 1rem;
+    border-bottom: 1px solid var(--color-ui-line);
+}
+
+.ui-card-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-ui-ink);
+    letter-spacing: -0.005em;
+}
+
+.ui-card-note {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--color-ui-faint);
+}
+
+.ui-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    height: 2.25rem;
+    padding: 0 0.8125rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-ui-line-strong);
+    background-color: var(--color-ui-surface);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--color-ui-ink);
+    transition: background-color 0.15s, border-color 0.15s;
+}
+
+.ui-btn:hover {
+    background-color: #FBF8F2;
+    border-color: #B9A98E;
+}
+
+.ui-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    height: 2.25rem;
+    padding: 0 0.875rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-primary);
+    background-color: var(--color-primary);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #FFFFFF;
+    transition: background-color 0.15s;
+}
+
+.ui-btn-primary:hover {
+    background-color: var(--color-primary-dark);
+}
+
+/*
+ * Penyeragaman bentuk.
+ *
+ * Halaman lama memakai `border-2`, `rounded-2xl`, dan `shadow-sm` di hampir
+ * setiap kotak: garis tebal, sudut besar, dan bayangan di semua tingkat
+ * sekaligus. Itu yang membuat layar terasa ramai. Aturan di bawah ini
+ * menormalkan ketiganya sekali untuk seluruh area setelah login, sehingga
+ * tidak perlu menyunting puluhan halaman satu per satu. Ditulis tanpa
+ * @layer supaya menang atas utilitas Tailwind.
+ */
+.app-shell .border-2 {
+    border-width: 1px;
+}
+
+.app-shell .border-t-2 {
+    border-top-width: 1px;
+}
+
+/*
+ * Garis `border-slate-400` dipakai di banyak halaman untuk input dan kotak
+ * penyaring. Warnanya terlalu gelap untuk bidang kerja yang tenang, jadi
+ * di area setelah login dipakai nada garis yang sama dengan kartu.
+ */
+.app-shell .border-slate-400 {
+    border-color: var(--color-ui-line-strong);
+}
+
+.app-shell .border-b-2 {
+    border-bottom-width: 1px;
+}
+
+.app-shell .rounded-xl {
+    border-radius: 0.5rem;
+}
+
+.app-shell .rounded-2xl {
+    border-radius: 0.625rem;
+}
+
+.app-shell .rounded-3xl {
+    border-radius: 0.75rem;
+}
+
+.app-shell .shadow-sm,
+.app-shell .shadow,
+.app-shell .shadow-md {
+    box-shadow: none;
+}
+
+.app-shell .shadow-lg,
+.app-shell .shadow-xl {
+    box-shadow: 0 10px 28px -16px rgba(16, 24, 40, 0.28);
+}
+
+/*
+ * Kerapatan huruf dan tinggi kendali.
+ *
+ * Halaman lama memakai 15px untuk hampir semua kendali dan 16px untuk
+ * isi, dengan padding vertikal 10px. Di area kerja, 15px diturunkan ke
+ * 13px — sama dengan ukuran tabel — dan padding kendali dirapatkan.
+ * Ukuran 16px dibiarkan untuk paragraf bacaan.
+ */
+.app-shell .text-\[0\.9375rem\] {
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+}
+
+.app-shell .py-2\.5 {
+    padding-top: 0.4375rem;
+    padding-bottom: 0.4375rem;
+}
+
+/* Tombol dan kendali formulir memakai ukuran huruf yang sama dengan
+   tabel. Paragraf bacaan (16px) tidak ikut dikecilkan. */
+.app-shell a.text-base,
+.app-shell button.text-base,
+.app-shell input.text-base,
+.app-shell select.text-base,
+.app-shell textarea.text-base {
+    font-size: 0.8125rem;
+}
+
+/* ------------------------------------------------------------------
+   Identitas Riau Melayu: motif dipakai tipis, bukan wallpaper penuh.
+------------------------------------------------------------------ */
+.motif-anyaman {
+    background-image: url('/images/motif/anyaman-siak.svg');
+    background-size: 48px 48px;
+}
+
+.motif-ombak {
+    background-image: url('/images/motif/ombak-bono.svg');
+    background-size: 320px 80px;
+    background-repeat: repeat-x;
+    background-position: bottom center;
+}
+
+.motif-pucuk {
+    background-image: url('/images/motif/pucuk-rebung.svg');
+    background-size: 160px 160px;
+    background-repeat: no-repeat;
+    background-position: right bottom;
+}
+
+/*
+ * Untuk ornamen besar di hero, gambar pucuk rebung harus memenuhi kotak.
+ * Kelas dasar di atas sengaja tetap 160px agar ornamen kecil di kartu tidak
+ * ikut membesar.
+ */
+.motif-pucuk-cover {
+    background-image: url('/images/motif/pucuk-rebung.svg');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.motif-tenun {
+    background-image: url('/images/motif/tenun-riau.svg');
+    background-size: 120px 120px;
+    background-repeat: repeat;
+}
+
+.motif-melayu {
+    background-image: url('/images/motif/motif-melayu.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: right top;
+}
+
+/* Latar hero bersih: putih/slate dengan aksen marun dan emas redup. */
+.hero-melayu {
+    background-color: #FBF8F2;
+    background-image:
+        radial-gradient(ellipse at 82% 12%, rgba(180, 83, 9, 0.14), transparent 40%),
+        radial-gradient(ellipse at 12% 90%, rgba(127, 29, 29, 0.08), transparent 42%),
+        linear-gradient(180deg, #FFFDF8 0%, #F8F4EC 100%);
+}
+
+.hero-melayu::before {
+    content: none;
+}
+
+.hero-melayu > .relative {
+    z-index: 1;
+}
+
+.hero-melayu .melayu-border {
+    z-index: 2;
+}
+
+/* Media latar hero: tanpa kartu, tepi kiri menyatu dengan putih. */
+.hero-media {
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.hero-media img,
+.hero-media video {
+    filter: saturate(1.18) contrast(1.18) brightness(0.94);
+}
+
+.hero-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 52%, rgba(15, 23, 42, 0.2) 100%);
+    pointer-events: none;
+}
+
+.hero-media-fade {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.88) 0%,
+            rgba(255, 255, 255, 0.84) 20%,
+            rgba(255, 255, 255, 0.7) 35%,
+            rgba(255, 255, 255, 0.46) 50%,
+            rgba(255, 255, 255, 0.16) 66%,
+            rgba(255, 255, 255, 0.02) 85%,
+            rgba(255, 255, 255, 0) 100%
+        ),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, transparent 24%);
+}
+
+.hero-media-slide-enter-active {
+    transition: opacity 1.15s ease, transform 1.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-media-slide-leave-active {
+    transition: opacity 1.05s ease, transform 1.35s cubic-bezier(0.4, 0, 1, 1);
+}
+
+.hero-media-slide-enter-from {
+    opacity: 0;
+    transform: translateX(6%) scale(1.03);
+}
+
+.hero-media-slide-leave-to {
+    opacity: 0;
+    transform: translateX(-6%) scale(1.01);
+}
+
+@media (max-width: 1023px) {
+    .hero-media-fade {
+        background:
+            linear-gradient(
+                180deg,
+                #FFFFFF 0%,
+                #FFFFFF 38%,
+                rgba(255, 255, 255, 0.96) 52%,
+                rgba(255, 255, 255, 0.78) 64%,
+                rgba(255, 255, 255, 0.35) 78%,
+                rgba(255, 255, 255, 0.08) 100%
+            );
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-media-slide-enter-active,
+    .hero-media-slide-leave-active {
+        transition: none;
+    }
+}
+
+/* Bingkai isometrik alur: muncul saat masuk viewport, dengan sentuhan emas. */
+.alur-isometrik {
+    position: relative;
+    isolation: isolate;
+    opacity: 0;
+    transform: translateY(30px) scale(0.985);
+    transition:
+        opacity 0.9s ease,
+        transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.alur-isometrik::before {
+    content: '';
+    position: absolute;
+    inset: 12% 5% -4%;
+    z-index: -1;
+    background:
+        radial-gradient(ellipse at 28% 40%, rgba(180, 83, 9, 0.16), transparent 55%),
+        radial-gradient(ellipse at 76% 60%, rgba(127, 29, 29, 0.12), transparent 52%);
+    filter: blur(32px);
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+.alur-isometrik.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.alur-isometrik.is-visible::before {
+    animation: alur-isometrik-glow 7s ease-in-out infinite;
+}
+
+.alur-isometrik-frame {
+    position: relative;
+    isolation: isolate;
+    transition:
+        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.6s ease,
+        border-color 0.4s ease;
+}
+
+.alur-isometrik-frame:hover {
+    transform: translateY(-4px);
+    border-color: rgba(180, 83, 9, 0.35);
+    box-shadow: 0 28px 60px rgba(15, 23, 42, 0.14);
+}
+
+.alur-sheen {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background: linear-gradient(
+        105deg,
+        transparent 38%,
+        rgba(255, 255, 255, 0.28) 49%,
+        rgba(255, 255, 255, 0.06) 55%,
+        transparent 62%
+    );
+    transform: translateX(-135%);
+    transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.alur-isometrik-frame:hover .alur-sheen {
+    transform: translateX(135%);
+}
+
+.alur-corner {
+    position: absolute;
+    z-index: 4;
+    width: 26px;
+    height: 26px;
+    border-color: rgba(180, 83, 9, 0.5);
+    pointer-events: none;
+}
+
+.alur-corner--tl {
+    top: 12px;
+    left: 12px;
+    border-top: 1.5px solid;
+    border-left: 1.5px solid;
+    border-top-left-radius: 10px;
+}
+
+.alur-corner--tr {
+    top: 12px;
+    right: 12px;
+    border-top: 1.5px solid;
+    border-right: 1.5px solid;
+    border-top-right-radius: 10px;
+}
+
+.alur-corner--bl {
+    bottom: 12px;
+    left: 12px;
+    border-bottom: 1.5px solid;
+    border-left: 1.5px solid;
+    border-bottom-left-radius: 10px;
+}
+
+.alur-corner--br {
+    right: 12px;
+    bottom: 12px;
+    border-right: 1.5px solid;
+    border-bottom: 1.5px solid;
+    border-bottom-right-radius: 10px;
+}
+
+.alur-isometrik-action {
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+        opacity 0.55s ease 0.25s,
+        transform 0.55s ease 0.25s;
+}
+
+.alur-isometrik.is-visible .alur-isometrik-action {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes alur-isometrik-glow {
+    0%,
+    100% {
+        opacity: 0.4;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .alur-isometrik,
+    .alur-isometrik-frame,
+    .alur-sheen,
+    .alur-isometrik-action {
+        transition: none;
+    }
+
+    .alur-isometrik {
+        opacity: 1;
+        transform: none;
+    }
+
+    .alur-isometrik::before,
+    .alur-isometrik.is-visible::before {
+        animation: none;
+    }
+
+    .alur-isometrik-action {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.melayu-border {
+    background-image: url('/images/background/melayu-border.png');
+    background-size: auto 100%;
+    background-position: bottom center;
+    background-repeat: repeat-x;
+}
+
+.melayu-rule {
+    width: 7rem;
+    height: 2px;
+    background: linear-gradient(90deg, #B45309 0%, rgba(180, 83, 9, 0.12) 100%);
+    transform-origin: left center;
+}
+
+/* Latar putih klinis untuk seluruh halaman publik LABKONIS. Motif hanya watermark. */
+.landing-melayu {
+    position: relative;
+    background-color: #FFFFFF;
+}
+
+.landing-melayu::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('/images/motif/tenun-riau.svg');
+    background-size: 180px 180px;
+    opacity: 0.035;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.landing-melayu > * {
+    position: relative;
+    z-index: 1;
+}
+
+.galeri-feature-enter-active {
+    transition:
+        opacity 0.55s ease,
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.galeri-feature-leave-active {
+    transition:
+        opacity 0.38s ease,
+        transform 0.55s cubic-bezier(0.4, 0, 1, 1);
+}
+
+.galeri-feature-enter-from {
+    opacity: 0;
+    transform: translateX(3%) scale(1.015);
+}
+
+.galeri-feature-leave-to {
+    opacity: 0;
+    transform: translateX(-2.5%) scale(0.99);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .galeri-feature-enter-active,
+    .galeri-feature-leave-active {
+        transition: none;
+    }
+}
+
+/* Tepi halaman publik dihapus sesuai permintaan. */
+
+
+.motif-melayu-border {
+    background-image: url('/images/motif/motif-melayu-border.svg');
+    background-size: 240px 72px;
+    background-repeat: repeat-x;
+    background-position: bottom center;
+}
+
+/* Tepian Melayu yang memperlihatkan seluruh motif, bukan hanya potongan
+   garisnya. Tinggi elemen menentukan skala ornamen. */
+.motif-melayu-edge {
+    background-image: url('/images/motif/motif-melayu-border.svg');
+    background-size: auto 100%;
+    background-repeat: repeat-x;
+    background-position: center;
+}
+
+/* ------------------------------------------------------------------
+   Alert: satu pola untuk banner, inline, dan toast.
+------------------------------------------------------------------ */
+.alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    border: 1px solid;
+    border-left-width: 4px;
+    border-radius: 0.75rem;
+    padding: 0.75rem 0.875rem;
+    font-size: 0.875rem;
+    line-height: 1.45;
+}
+
+.alert-icon {
+    flex: 0 0 auto;
+    margin-top: 0.125rem;
+}
+
+.alert-title {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 0.125rem;
+}
+
+.alert-body {
+    color: inherit;
+}
+
+.alert-info {
+    background: #EAF3FA;
+    border-color: #B9D7EA;
+    color: #164A6E;
+}
+
+.alert-success {
+    background: #EAF4EE;
+    border-color: #B9D8C5;
+    color: #1F4D38;
+}
+
+.alert-warning {
+    background: #FFF6E5;
+    border-color: #E8CE9C;
+    color: #6B4A12;
+}
+
+.alert-danger {
+    background: #FDECEA;
+    border-color: #E7B9B2;
+    color: #7A1F16;
+}
+
+.alert-toast {
+    box-shadow: 0 10px 30px rgba(31, 41, 51, 0.14);
+    max-width: 24rem;
+}
+
+/* ------------------------------------------------------------------
+   Animasi masuk hero dan ornamen. Halus, bukan pertunjukan.
+------------------------------------------------------------------ */
+@keyframes hero-rise {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 18px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.hero-enter {
+    animation: hero-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.hero-delay-1 { animation-delay: 0.1s; }
+.hero-delay-2 { animation-delay: 0.18s; }
+.hero-delay-3 { animation-delay: 0.26s; }
+.hero-delay-4 { animation-delay: 0.34s; }
+.hero-delay-5 { animation-delay: 0.42s; }
+
+@keyframes float-slow {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+    50% { transform: translate3d(0, -7px, 0) rotate(0.35deg); }
+}
+
+.float-slow {
+    animation: float-slow 9s ease-in-out infinite;
+}
+
+@keyframes progress-in {
+    from { width: 0%; }
+    to { width: 66.6667%; }
+}
+
+.hero-progress {
+    animation: progress-in 1.4s 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-enter,
+    .float-slow,
+    .hero-progress {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+
+/* Print Styles */
+@media print {
+    @page {
+        size: A4;
+        margin: 12mm;
+    }
+
+    body {
+        background: #ffffff !important;
+        color: #000000 !important;
+    }
+
+    /* Kerangka aplikasi memakai tinggi layar penuh dan gulir sendiri.
+       Tanpa dilepas, yang tercetak hanya bagian yang terlihat. */
+    .app-shell {
+        display: block !important;
+        height: auto !important;
+        width: auto !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+    }
+
+    .app-shell > div {
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    .print-only {
+        display: block !important;
+    }
+
+    .print-area {
+        border: 1px solid #CBD5E1 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+    }
+
+    .surface-card, .surface-panel {
+        background: #ffffff !important;
+        border: 1px solid #E2E8F0 !important;
+        color: #0F172A !important;
+        box-shadow: none !important;
+    }
+}
+
+/* =====================================================================
+   PORTAL PUBLIK — tampilan Riau Melayu
+   Palet dari "tone warna dan nuansa": hijau daun, kuning Melayu,
+   merah tenun, dan gading.
+
+   Semua aturan di bawah hanya aktif di dalam .portal-labkonis
+   (elemen akar GuestLayout), jadi dashboard dan halaman admin tidak
+   ikut berubah. Token warna memakai nama baru (hijau, emas, merah,
+   gading, tinta, garis) sehingga tidak bentrok dengan token lama.
+   ===================================================================== */
+@theme {
+    --font-jakarta: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-melayu: 'Young Serif', ui-serif, Georgia, serif;
+
+    --color-hijau-950: #063d1a;
+    --color-hijau-900: #0a5a26;
+    --color-hijau-800: #0d7330;
+    --color-hijau-700: #12913e;
+    --color-hijau-600: #2e9439;
+    --color-hijau-400: #6fb557;
+    --color-hijau-200: #c3e0a8;
+    --color-hijau-100: #e2f1d4;
+    --color-hijau-50: #f1f8e9;
+
+    /* kuning Melayu */
+    --color-emas-700: #8a7600;
+    --color-emas-600: #b49a00;
+    --color-emas-500: #f6dc01;
+    --color-emas-400: #fddf0e;
+    --color-emas-300: #feed41;
+    --color-emas-200: #faf7a8;
+    --color-emas-100: #fdfbd8;
+
+    --color-merah-800: #8f0a0a;
+    --color-merah-700: #b8120f;
+    --color-merah-600: #e60016;
+    --color-merah-100: #fde1dc;
+
+    --color-gading: #fefce8;
+    --color-gading-200: #faf7a8;
+    --color-gading-300: #ece58a;
+
+    --color-tinta: #0f2418;
+    --color-tinta-soft: #3f5446;
+    --color-tinta-muted: #66786c;
+    --color-garis: #e6e2b8;
+
+    --shadow-lembut: 0 1px 2px rgb(22 36 28 / 0.05), 0 8px 24px -12px rgb(22 36 28 / 0.18);
+    --shadow-angkat: 0 2px 4px rgb(22 36 28 / 0.06), 0 22px 44px -18px rgb(22 36 28 / 0.35);
+}
+
+/*
+ * Portal publik dirancang pada skala huruf 16 px. Aturan html 80% di atas
+ * tetap berlaku untuk dashboard; selama GuestLayout tampil, skala kembali 100%.
+ * overflow-x: clip (bukan hidden) supaya header sticky tetap menempel.
+ */
+html:has(.portal-labkonis) {
+    font-size: 100%;
+    overflow-x: clip;
+}
+
+html:has(.portal-labkonis) body {
+    overflow-x: clip;
+    background-color: #ffffff;
+}
+
+/* Kembalikan judul ke kelas Tailwind (aturan h1–h6 di atas memaksa Inter). */
+.portal-labkonis :is(h1, h2, h3, h4, h5, h6) {
+    font-family: revert-layer;
+    font-weight: revert-layer;
+    letter-spacing: revert-layer;
+}
+
+@layer base {
+    .portal-labkonis {
+        font-family: var(--font-jakarta);
+        font-size: 1rem;
+        line-height: 1.6;
+        color: var(--color-tinta);
+    }
+
+    .portal-labkonis :is(h1, h2, h3) {
+        text-wrap: balance;
+    }
+
+    .portal-labkonis p {
+        text-wrap: pretty;
+    }
+
+    .portal-labkonis :focus-visible {
+        outline: 3px solid var(--color-emas-500);
+        outline-offset: 2px;
+        border-radius: 6px;
+    }
+
+    .portal-labkonis ::selection {
+        background: var(--color-emas-200);
+        color: var(--color-tinta);
+    }
+}
+
+@layer components {
+    .portal-labkonis .wrap {
+        @apply mx-auto w-full max-w-[1200px] px-5 md:px-8;
+    }
+
+    /* Header dan bar atas sedikit lebih lebar agar menu muat di 1280–1440 px. */
+    .portal-labkonis .wrap-lebar {
+        @apply mx-auto w-full max-w-[1360px] px-4 sm:px-5 md:px-8 2xl:max-w-[1760px];
+    }
+
+    .portal-labkonis .seksi {
+        @apply py-14 md:py-20 lg:py-24;
+    }
+
+    .portal-labkonis .judul-1 {
+        @apply font-melayu text-[2.3rem] leading-[1.08] tracking-[-0.01em] sm:text-[2.8rem] md:text-[3.6rem];
+    }
+
+    .portal-labkonis .judul-2 {
+        @apply font-melayu text-[1.75rem] leading-[1.15] sm:text-[2rem] md:text-[2.6rem];
+    }
+
+    .portal-labkonis .lead {
+        @apply text-[1.075rem] leading-relaxed text-tinta-soft;
+    }
+
+    .portal-labkonis .eyebrow {
+        @apply text-xs font-extrabold uppercase tracking-[0.14em] text-merah-600;
+    }
+
+    /* Tombol: pakai bersama varian, mis. class="btn btn-emas" */
+    .portal-labkonis .btn {
+        @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-3 text-[0.95rem] font-bold transition-colors duration-200;
+    }
+
+    .portal-labkonis .btn-emas {
+        @apply bg-emas-500 text-hijau-950 hover:bg-emas-400;
+    }
+
+    .portal-labkonis .btn-hijau {
+        @apply bg-hijau-900 text-white hover:bg-hijau-800;
+    }
+
+    .portal-labkonis .btn-garis {
+        @apply border-2 border-hijau-900/15 bg-white text-hijau-900 hover:border-hijau-900/40;
+    }
+
+    .portal-labkonis .btn-garis-terang {
+        @apply border-2 border-white/30 text-white hover:border-white/70;
+    }
+
+    /*
+     * Pita pucuk rebung (tumpal) di bawah header dan di atas footer:
+     * pucuk kuning di atas hijau tua, garis kuning, lalu garis merah tenun.
+     * background-repeat: round membuat jumlah ubin selalu bulat, jadi motif
+     * berakhir rapi tepat di kedua ujung bingkai pada lebar layar berapa pun.
+     */
+    .portal-labkonis .pita-songket {
+        height: 18px;
+        background-color: var(--color-hijau-950);
+        background-image: url('/images/portal/pucuk-rebung-pita.svg');
+        background-size: 36px 18px;
+        background-repeat: round no-repeat;
+        box-shadow: inset 0 -2px 0 var(--color-merah-600);
+    }
+
+    /* Versi kecil untuk garis bawah judul dan tepi bawah kepala halaman */
+    .portal-labkonis .pita-songket-tipis {
+        height: 8px;
+        background-image: url('/images/portal/pucuk-rebung-tipis.svg');
+        background-size: 20px 8px;
+        background-repeat: round no-repeat;
+    }
+
+    /*
+     * Pita ornamen acanthus emas. Ubinnya satu periode simetris
+     * (setengah daun kecil | daun besar | setengah daun kecil) sehingga
+     * sambungan tidak terlihat dan kedua ujung bingkai terpotong tepat di
+     * sumbu daun kecil.
+     */
+    .portal-labkonis .pita-acanthus {
+        background-image: url('/images/portal/orn-acanthus-ulang.webp');
+        background-repeat: round no-repeat;
+        background-size: auto 100%;
+        background-position: left bottom;
+    }
+
+    /* Formulir publik (Kontak, Pantau, Akses, Verifikasi) */
+    .portal-labkonis .label-form {
+        @apply mb-1.5 block text-[0.95rem] font-bold text-hijau-950;
+    }
+
+    .portal-labkonis .input-form {
+        @apply min-h-12 w-full rounded-xl border-2 border-garis bg-white px-4 py-3 text-tinta focus:border-hijau-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emas-500;
+    }
+
+    .portal-labkonis .input-form[aria-invalid='true'] {
+        @apply border-merah-600;
+    }
+
+    .portal-labkonis .petunjuk-form {
+        @apply mt-1.5 text-sm text-tinta-muted;
+    }
+
+    .portal-labkonis .galat-form {
+        @apply mt-1.5 text-sm font-semibold text-merah-700;
+    }
+
+    /* Tekstur anyaman halus untuk latar gelap */
+    .portal-labkonis .anyaman {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M20 4 L36 20 L20 36 L4 20 Z' fill='none' stroke='%23F6DC01' stroke-opacity='0.09' stroke-width='1'/%3E%3Cpath d='M20 13 L27 20 L20 27 L13 20 Z' fill='%23F6DC01' fill-opacity='0.05'/%3E%3C/svg%3E");
+    }
+}
+
+/*
+ * Motif pita dari paket klien, khusus di portal: memakai salinan ubin yang
+ * lebarnya tepat kelipatan pola (ombak 2 gelombang, border 4 daun) dan
+ * background-repeat: round, agar motif tidak terpotong di ujung bingkai.
+ * Ditulis di luar @layer supaya menang atas kelas motif lama yang juga di luar layer.
+ */
+.portal-labkonis .motif-ombak {
+    background-image: url('/images/portal/ombak-bono-ulang.svg');
+    background-size: 288px 80px;
+    background-repeat: round no-repeat;
+    background-position: left bottom;
+}
+
+.portal-labkonis .motif-melayu-edge,
+.portal-labkonis .motif-melayu-border {
+    background-image: url('/images/portal/motif-melayu-border-ulang.svg');
+    background-repeat: round no-repeat;
+    background-position: left center;
+}
+
+.portal-labkonis .motif-melayu-edge {
+    background-size: auto 100%;
+}
+
+/* Transisi kecil yang dipakai bersama oleh halaman portal */
+.portal-fade-enter-active,
+.portal-fade-leave-active {
+    transition: opacity 0.6s ease;
+}
+
+.portal-fade-enter-from,
+.portal-fade-leave-to {
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .portal-labkonis *,
+    .portal-labkonis *::before,
+    .portal-labkonis *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

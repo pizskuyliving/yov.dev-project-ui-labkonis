@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none">
+  <g stroke="#D4A843" stroke-width="1" opacity=".32">
+    <path d="M-8 8 8-8M0 16 16 0M8 24 24 8M16 32 32 16M24 40 40 24M32 48 48 32M40 56 56 40"/>
+    <path d="M-8 40 8 56M0 32 16 48M8 24 24 40M16 16 32 32M24 8 40 24M32 0 48 16M40-8 56 8"/>
+  </g>
+  <g stroke="#2F6B4F" stroke-width=".8" opacity=".18">
+    <path d="M0 24h48M24 0v48"/>
+  </g>
+</svg>
