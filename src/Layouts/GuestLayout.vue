@@ -43,13 +43,10 @@
             <span class="panji block bg-hijau-950 px-[5px] pb-[5px]">
             <span class="panji block bg-emas-500 px-[2px] pb-[2px]">
             <span class="panji flex flex-col items-center bg-hijau-900 px-2 pb-7 pt-[52px] lg:px-2.5 lg:pb-8 lg:pt-[56px]">
-              <img
-                src="/images/portal/logo-riau-rapat.png"
-                alt=""
-                width="213"
-                height="320"
-                class="lambang h-[44px] w-auto transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105 lg:h-[56px]"
-              />
+              <!-- Lambang Riau di atas petak putih, sama seperti di bagian Struktur Organisasi -->
+              <span class="lambang flex items-center justify-center rounded-xl border border-hijau-200 bg-white px-1.5 py-1 transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105">
+                <img src="/images/portal/logo-riau-rapat.png" alt="" width="213" height="320" class="h-[40px] w-auto lg:h-[50px]" />
+              </span>
             </span>
             </span>
             </span>
