@@ -46,13 +46,9 @@
             <img src="/images/portal/orn-flourish.webp" alt="" aria-hidden="true" class="pointer-events-none absolute -right-8 -top-6 w-28 rotate-12 sm:-right-16 sm:w-40" />
             <img src="/images/portal/orn-flourish.webp" alt="" aria-hidden="true" class="pointer-events-none absolute -bottom-2 -left-12 hidden w-32 -scale-x-100 -rotate-12 opacity-80 sm:block" />
             <div class="relative rounded-t-[200px] border-[3px] border-emas-500 bg-white p-3 shadow-angkat">
-              <!-- Medali logo LABKONIS di puncak lengkung -->
-              <span class="absolute -top-[30px] left-1/2 z-10 grid size-[60px] -translate-x-1/2 place-items-center rounded-full border-[3px] border-emas-500 bg-white shadow-lembut">
-                <img src="/images/portal/labkonis-lambang.png" alt="" width="314" height="320" class="size-10 object-contain" />
-              </span>
               <!-- Foto utuh tanpa tertutup teks; media bergantian, berhenti saat kursor di atasnya -->
               <div
-                class="relative aspect-square overflow-hidden rounded-t-[188px] bg-hijau-950"
+                class="relative aspect-square overflow-hidden rounded-b-[14px] rounded-t-[188px] bg-hijau-950"
                 @mouseenter="pauseHeroMedia"
                 @mouseleave="resumeHeroMedia"
               >
@@ -79,25 +75,6 @@
                     />
                   </div>
                 </Transition>
-              </div>
-              <div class="anyaman flex items-end justify-between gap-3 rounded-b-[14px] bg-hijau-900 px-5 py-4">
-                <div class="min-w-0">
-                  <p class="eyebrow !text-emas-400">Dokumentasi Laboratorium</p>
-                  <p class="mt-1 font-melayu text-lg leading-snug text-white sm:text-xl">Pengujian yang teliti, hasil yang dapat dilacak.</p>
-                  <p class="mt-1 text-xs text-hijau-100/80" aria-live="polite">{{ activeHeroMedia.label }} · UPT Laboratorium Bahan Konstruksi</p>
-                </div>
-                <div v-if="heroMedia.length > 1" class="flex shrink-0 gap-1.5 pb-1" role="group" aria-label="Navigasi dokumentasi laboratorium">
-                  <button
-                    v-for="(media, index) in heroMedia"
-                    :key="`${media.src}-${index}`"
-                    type="button"
-                    class="h-2 rounded-full transition-all duration-300"
-                    :class="activeMedia === index ? 'w-6 bg-emas-500' : 'w-2 bg-white/40 hover:bg-white/70'"
-                    :aria-label="`Tampilkan ${media.label}`"
-                    :aria-current="activeMedia === index ? 'true' : undefined"
-                    @click="pilihHeroMedia(index)"
-                  ></button>
-                </div>
               </div>
             </div>
             <div class="motif-melayu-edge mx-auto mt-4 h-6 w-2/3" aria-hidden="true"></div>
@@ -544,14 +521,6 @@ const heroMedia = [
     alt: 'Teknisi melakukan pengujian sampel di Laboratorium Bahan Konstruksi',
     label: 'Uji Penetrasi Aspal',
     position: '42% 50%',
-    duration: 7000,
-  },
-  {
-    type: 'image',
-    src: '/images/landing/lab-pengujian-detail.jpg',
-    alt: 'Detail proses penuangan sampel aspal dalam pengujian laboratorium',
-    label: 'Detail Pengujian Aspal',
-    position: '40% 50%',
     duration: 7000,
   },
 ];

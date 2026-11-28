@@ -44,9 +44,9 @@
             <span class="panji block bg-emas-500 px-[2px] pb-[2px]">
             <span class="panji flex flex-col items-center bg-hijau-900 px-2 pb-7 pt-[52px] lg:px-2.5 lg:pb-8 lg:pt-[56px]">
               <img
-                src="/images/portal/labkonis-lambang.png"
+                src="/images/portal/logo-riau-rapat.png"
                 alt=""
-                width="314"
+                width="213"
                 height="320"
                 class="lambang h-[44px] w-auto transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105 lg:h-[56px]"
               />

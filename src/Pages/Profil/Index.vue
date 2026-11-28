@@ -127,11 +127,8 @@
             <span class="absolute -top-[26px] left-1/2 z-10 grid size-[52px] -translate-x-1/2 place-items-center rounded-full border-[3px] border-emas-500 bg-white shadow-lembut">
               <img src="/images/portal/labkonis-lambang.png" alt="" width="314" height="320" class="size-8 object-contain" />
             </span>
-            <div class="grid aspect-[4/5] place-items-center rounded-t-[138px] bg-hijau-50">
-              <span class="grid size-24 place-items-center rounded-full border-2 border-hijau-200 bg-white text-hijau-700">
-                <UserRound :size="44" :stroke-width="1.5" />
-              </span>
-              <span class="sr-only">Foto belum tersedia</span>
+            <div class="aspect-[4/5] overflow-hidden rounded-t-[138px] bg-white">
+              <img src="/images/portal/kepala-dinas.png" alt="ZULFAHMI, ST., MT" width="227" height="344" class="size-full object-cover object-top" />
             </div>
           </div>
           <p class="eyebrow mt-5">Penanggung Jawab</p>
@@ -181,21 +178,6 @@
           </div>
         </div>
       </div>
-    </section>
-
-    <!-- ============================================================
-         SKALA — angka pokok laboratorium
-    ============================================================ -->
-    <section v-if="statistik.length" class="border-y border-garis bg-white">
-      <dl class="wrap grid grid-cols-2 gap-x-6 gap-y-8 py-10 lg:grid-cols-4">
-        <div v-for="angka in statistik" :key="angka.label" class="flex flex-col border-t-2 border-emas-500 pt-4">
-          <dt class="order-2 mt-1 font-extrabold text-hijau-950">{{ angka.label }}</dt>
-          <dd class="order-1 font-melayu text-4xl text-hijau-800">
-            <CountUp :value="angka.nilai" />
-          </dd>
-          <dd class="order-3 text-sm text-tinta-muted">{{ angka.keterangan }}</dd>
-        </div>
-      </dl>
     </section>
 
     <!-- ============================================================
@@ -481,7 +463,6 @@
 import { computed } from 'vue';
 import { Link } from '@inertiajs/vue3';
 import GuestLayout from '@/Layouts/GuestLayout.vue';
-import CountUp from '@/Components/CountUp.vue';
 import StrukturOrganisasi from '@/Components/StrukturOrganisasi.vue';
 import { scrollToTarget } from '@/smooth-scroll';
 import { pilihKredensial } from '@/kredensial';
@@ -496,7 +477,6 @@ import {
   MapPin,
   Quote,
   ShieldCheck,
-  UserRound,
 } from '@lucide/vue';
 
 const props = defineProps({
@@ -507,6 +487,7 @@ const props = defineProps({
   tugas: { type: Object, default: () => ({ dasar_hukum: '', tugas: '', fungsi: [] }) },
   struktur: { type: Array, default: () => [] },
   sejarah: { type: Array, default: () => [] },
+  // Dikirim controller; pita angka tidak lagi ditampilkan atas permintaan.
   statistik: { type: Array, default: () => [] },
   laboratorium: { type: Array, default: () => [] },
   sertifikat: { type: Array, default: () => [] },
