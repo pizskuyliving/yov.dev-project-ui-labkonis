@@ -5,6 +5,7 @@
     <section class="relative overflow-hidden bg-gading">
       <!-- Latar bekas kepala halaman (gading + ornamen + pita) kini di belakang animasi -->
       <img src="/images/portal/orn-flourish.webp" alt="" aria-hidden="true" class="pointer-events-none absolute -right-10 -top-8 hidden w-56 opacity-70 md:block" />
+      <img src="/images/portal/orn-flourish.webp" alt="" aria-hidden="true" class="pointer-events-none absolute -bottom-8 -left-10 hidden w-56 rotate-180 opacity-70 md:block" />
     <div class="wrap relative pt-6 lg:pt-8">
       <nav aria-label="Remah halaman">
         <ol class="flex flex-wrap items-center gap-1.5 text-sm text-tinta-muted">
