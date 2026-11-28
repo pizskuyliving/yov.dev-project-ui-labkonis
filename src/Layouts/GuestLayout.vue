@@ -49,7 +49,7 @@
                 alt=""
                 width="213"
                 height="320"
-                class="lambang h-[48px] w-auto transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105 lg:h-[60px]"
+                class="h-[48px] w-auto [filter:drop-shadow(0_0_1px_#fff)_drop-shadow(0_0_1px_#fff)_drop-shadow(0_0_0.5px_#fff)] transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105 lg:h-[60px]"
               />
             </span>
             </span>
