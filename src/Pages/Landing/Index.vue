@@ -422,6 +422,7 @@ import { Link } from '@inertiajs/vue3';
 import AlurGarisWaktu from '@/Components/AlurGarisWaktu.vue';
 import GuestLayout from '@/Layouts/GuestLayout.vue';
 import { gsap, reducedMotion } from '@/gsap-setup';
+import { pilihKredensial } from '@/kredensial';
 import {
   ArrowLeft,
   ArrowRight,
@@ -514,21 +515,7 @@ const cegahKlikGaleri = (event) => {
   event.stopPropagation();
 };
 
-/** Kredensial hanya dua; lampiran dan suplemen KAN menjadi dokumen pendukung. */
-const kredensial = computed(() => {
-  const kan = props.sertifikat.find(
-    (s) => s.jenis === 'KAN' && !/lampiran|suplemen/i.test(s.nama),
-  );
-
-  const klhk = props.sertifikat.find((s) => s.jenis === 'KLHK');
-
-  const pendukung = props.sertifikat.filter((s) => /lampiran|suplemen/i.test(s.nama));
-
-  return [
-    kan ? { ...kan, pendukung } : null,
-    klhk,
-  ].filter(Boolean);
-});
+const kredensial = computed(() => pilihKredensial(props.sertifikat));
 
 const pilar = [
   { judul: 'Warisan', isi: 'Motif anyaman dan warna Riau sebagai bahasa visual yang dikurasi bersama perajin lokal.', icon: BookOpen },

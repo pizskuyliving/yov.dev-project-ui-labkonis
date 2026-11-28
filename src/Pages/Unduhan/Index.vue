@@ -9,7 +9,7 @@
             <p class="font-extrabold text-hijau-950">Versi {{ terbaru.versi }}</p>
             <p class="text-sm text-tinta-soft">{{ terbaru.ukuran_teks }} · {{ tanggal(terbaru.waktu) }}</p>
           </div>
-          <a href="/unduhan/silabakon.apk?unduh=1" class="btn btn-hijau shrink-0"><Download :size="18" /> Unduh Versi Terbaru</a>
+          <a :href="`${tautanTetap || '/unduhan/silabakon.apk'}?unduh=1`" class="btn btn-hijau shrink-0"><Download :size="18" /> Unduh Versi Terbaru</a>
         </div>
         <p v-else class="mt-8 rounded-[24px] border border-dashed border-garis bg-white p-6 text-tinta-soft">Belum ada berkas APK yang diunggah.</p>
       </template>

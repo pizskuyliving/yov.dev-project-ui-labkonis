@@ -123,16 +123,15 @@ const kataKunci = computed(() => cari.value.trim().toLowerCase());
 const formatRupiah = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 });
 const rupiah = (n) => formatRupiah.format(Number(n) || 0);
 
-// Kelompokkan berurutan per layanan, lalu saring teks pada produk, jenis pengujian, dan satuan.
+// Kelompokkan per layanan (urutan kemunculan pertama, walau data tidak urut), lalu saring teks pada produk, jenis pengujian, dan satuan.
 const kelompok = computed(() => {
-  const hasil = [];
+  const hasil = new Map();
   for (const b of props.tarif) {
     if (kataKunci.value && !`${b.produk} ${b.jenis_pengujian} ${b.satuan}`.toLowerCase().includes(kataKunci.value)) continue;
-    const akhir = hasil[hasil.length - 1];
-    if (akhir?.layanan === b.layanan) akhir.baris.push(b);
-    else hasil.push({ layanan: b.layanan, baris: [b] });
+    if (!hasil.has(b.layanan)) hasil.set(b.layanan, { layanan: b.layanan, baris: [] });
+    hasil.get(b.layanan).baris.push(b);
   }
-  return hasil;
+  return [...hasil.values()];
 });
 
 const tampil = (k) => (kataKunci.value || terbuka[k.layanan] ? k.baris : k.baris.slice(0, BATAS));

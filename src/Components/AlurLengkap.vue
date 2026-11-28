@@ -361,7 +361,8 @@ onMounted(async () => {
     gsap.timeline({
       defaults: { ease: 'power3.out' },
       scrollTrigger: { trigger: root.value, start: 'top 80%', once: true },
-      onComplete: () => { if (!touched) gsap.delayedCall(0.8, () => { if (!touched) playJourney() }) },
+      // Lewat ctx agar ctx.revert() ikut membatalkan panggilan ini bila halaman ditinggalkan.
+      onComplete: () => { if (!touched) ctx.add(() => gsap.delayedCall(0.8, () => { if (!touched) playJourney() })) },
     })
       .from('.bukit-jauh', { y: 60, opacity: 0, duration: 1 }, 0)
       .from('.bukit-dekat', { y: 50, opacity: 0, duration: 0.9 }, 0.15)

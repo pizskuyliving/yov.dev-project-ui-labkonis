@@ -83,40 +83,30 @@
                   <ChevronDown :size="14" :stroke-width="2.6" class="transition-transform duration-200" :class="menuTerbuka === i && 'rotate-180'" />
                 </button>
                 <Link
-                  v-else-if="item.href"
+                  v-else
                   :href="item.href"
                   class="nav-link"
                   :class="{ 'is-active': itemAktif(item) }"
                 >
                   {{ item.label }}
                 </Link>
-                <a
-                  v-else
-                  :href="`/#${item.id}`"
-                  class="nav-link"
-                  :class="{ 'is-active': activeSection === item.id }"
-                  @click="handleAnchor($event, item.id)"
-                >
-                  {{ item.label }}
-                </a>
 
                 <transition name="dd">
                   <div v-if="item.sub && menuTerbuka === i" :id="`menu-sub-${i}`" class="absolute left-0 top-full z-50 pt-3">
                     <ul class="w-[300px] overflow-hidden rounded-2xl border border-garis bg-white p-2 shadow-angkat">
                       <li v-for="sub in item.sub" :key="sub.label">
-                        <component
-                          :is="sub.href ? Link : 'a'"
-                          :href="sub.href ?? `/#${sub.id}`"
+                        <Link
+                          :href="sub.href"
                           class="group flex gap-3 rounded-xl px-3 py-3 hover:bg-gading"
                           :class="subAktif(sub) && 'bg-hijau-50'"
-                          @click="klikSub($event, sub)"
+                          @click="klikSub"
                         >
                           <span class="mt-2 size-2 shrink-0 rotate-45 bg-emas-500 transition-transform group-hover:scale-125" aria-hidden="true"></span>
                           <span>
                             <span class="block font-bold text-tinta group-hover:text-hijau-800" :class="subAktif(sub) && '!text-hijau-800'">{{ sub.label }}</span>
                             <span v-if="sub.keterangan" class="block text-sm text-tinta-muted">{{ sub.keterangan }}</span>
                           </span>
-                        </component>
+                        </Link>
                       </li>
                     </ul>
                   </div>
@@ -191,35 +181,26 @@
                   </button>
                   <ul v-if="subMobileTerbuka === i" class="mb-3 space-y-1 border-l-2 border-emas-500 pl-4">
                     <li v-for="sub in item.sub" :key="sub.label">
-                      <component
-                        :is="sub.href ? Link : 'a'"
-                        :href="sub.href ?? `/#${sub.id}`"
+                      <Link
+                        :href="sub.href"
                         class="block rounded-lg py-2"
                         :class="subAktif(sub) ? 'text-hijau-800' : 'text-tinta'"
-                        @click="klikSub($event, sub)"
+                        @click="klikSub"
                       >
                         <span class="block font-bold">{{ sub.label }}</span>
                         <span v-if="sub.keterangan" class="block text-sm text-tinta-muted">{{ sub.keterangan }}</span>
-                      </component>
+                      </Link>
                     </li>
                   </ul>
                 </div>
                 <Link
-                  v-else-if="item.href"
+                  v-else
                   :href="item.href"
                   class="block py-3 text-lg font-extrabold uppercase tracking-wide"
                   :class="itemAktif(item) ? 'text-hijau-700' : 'text-hijau-900'"
                 >
                   {{ item.label }}
                 </Link>
-                <a
-                  v-else
-                  :href="`/#${item.id}`"
-                  class="block py-3 text-lg font-extrabold uppercase tracking-wide text-hijau-900"
-                  @click="handleAnchor($event, item.id)"
-                >
-                  {{ item.label }}
-                </a>
               </li>
             </ul>
 
@@ -386,9 +367,9 @@ import SeoHead from '@/Components/SeoHead.vue';
 import WelcomeIntro from '@/Components/WelcomeIntro.vue';
 import { getLenis, scrollToTarget } from '@/smooth-scroll';
 import { gsap, reducedMotion } from '@/gsap-setup';
+import { AKREDITASI } from '@/data/kontak';
 
-// Kode akreditasi KAN UPT Laboratorium Bahan Konstruksi.
-const akreditasi = 'LP-750-IDN';
+const akreditasi = AKREDITASI;
 
 const page = usePage();
 const user = computed(() => page.props.auth?.user);
@@ -484,14 +465,6 @@ const navItems = computed(() => [
   { href: '/pengaduan', label: 'Pengaduan' },
 ]);
 
-/** Bagian halaman yang dipantau untuk penanda menu aktif. */
-const navSections = computed(() =>
-  navItems.value.flatMap((item) => {
-    if (item.sub) return item.sub.filter((sub) => sub.id).map((sub) => sub.id);
-    return item.id ? [item.id] : [];
-  })
-);
-
 const alamat = (tujuan) => (tujuan ?? '').split('#')[0].split('?')[0];
 
 /**
@@ -510,8 +483,7 @@ const itemAktif = (item) => {
   return alamat(item.href) === sekarang;
 };
 
-const activeSection = ref('beranda');
-const subAktif = (sub) => (sub.href ? currentUrl.value === sub.href : activeSection.value === sub.id);
+const subAktif = (sub) => currentUrl.value === sub.href;
 
 /* Dropdown desktop: buka saat kursor masuk, tutup dengan jeda kecil agar tidak berkedip. */
 let tutupTimer = null;
@@ -561,81 +533,20 @@ watch(mobileMenuOpen, (terbuka) => {
   kunciGulir(terbuka);
 });
 
-// Halaman depan memiliki #beranda; bila ada, tautan bagian digulir di tempat.
-const isLanding = () => !!document.getElementById('beranda');
-
-const handleAnchor = (event, id) => {
-  const menuWasOpen = mobileMenuOpen.value;
-  mobileMenuOpen.value = false;
-  if (!isLanding()) return; // tautan biasa: biarkan navigasi normal
-
-  event.preventDefault();
-
-  const scroll = () => {
-    const el = document.getElementById(id);
-    if (!el) return;
-
-    scrollToTarget(el);
-    activeSection.value = id;
-    window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#${id}`);
-  };
-
-  // Tunggu menu ponsel tertutup agar posisi tujuan terukur dengan benar.
-  if (menuWasOpen) window.setTimeout(scroll, 220);
-  else scroll();
-};
-
-const klikSub = (event, sub) => {
+const klikSub = () => {
   menuTerbuka.value = null;
-  if (!sub.href) handleAnchor(event, sub.id);
-  else mobileMenuOpen.value = false;
-};
-
-let scrollFrame = null;
-
-// Menandai bagian yang judulnya baru saja lewat di bawah header.
-const updateActiveSection = () => {
-  const sections = navSections.value.map((id) => document.getElementById(id)).filter(Boolean);
-
-  if (!sections.length) {
-    activeSection.value = '';
-    return;
-  }
-
-  const line = 120;
-  let current = sections[0];
-  let closest = Infinity;
-
-  for (const section of sections) {
-    const distance = Math.abs(section.getBoundingClientRect().top - line);
-    if (distance < closest) {
-      closest = distance;
-      current = section;
-    }
-  }
-
-  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8) {
-    current = sections[sections.length - 1];
-  }
-
-  activeSection.value = current.id;
+  mobileMenuOpen.value = false;
 };
 
 const onScroll = () => {
   scrolled.value = window.scrollY > 40;
-
-  if (scrollFrame) return;
-  scrollFrame = window.requestAnimationFrame(() => {
-    scrollFrame = null;
-    updateActiveSection();
-  });
 };
 
 const scrollToHash = () => {
   const hash = window.location.hash;
   if (!hash || hash.length < 2) return;
 
-  const el = document.querySelector(hash);
+  const el = document.getElementById(decodeURIComponent(hash.slice(1)));
   if (!el) return;
 
   window.setTimeout(() => scrollToTarget(el), 150);
@@ -671,7 +582,6 @@ onMounted(() => {
   document.addEventListener('keydown', onKey);
   document.addEventListener('click', onDocClick);
   scrollToHash();
-  window.requestAnimationFrame(updateActiveSection);
 
   // Indikator gulir.
   if (progressBar.value && !reducedMotion()) {
@@ -694,7 +604,6 @@ onUnmounted(() => {
   window.removeEventListener('resize', onResize);
   document.removeEventListener('keydown', onKey);
   document.removeEventListener('click', onDocClick);
-  if (scrollFrame) window.cancelAnimationFrame(scrollFrame);
   progressTween?.scrollTrigger?.kill();
   progressTween?.kill();
   progressTween = null;

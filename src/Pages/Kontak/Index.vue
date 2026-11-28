@@ -89,7 +89,7 @@
             <h2 class="flex items-center gap-2 font-melayu text-xl text-hijau-950"><Phone :size="20" class="text-hijau-700" /> Telepon &amp; Surel</h2>
             <ul class="mt-4 space-y-3 text-[0.95rem]">
               <li><a href="tel:+628117672244" class="flex items-center gap-2 font-semibold text-hijau-900 hover:underline"><Phone :size="16" class="shrink-0" /> +62 811-7672-244</a></li>
-              <li><a href="mailto:lab.konstruksi@riau.go.id" class="flex items-center gap-2 break-all font-semibold text-hijau-900 hover:underline"><Mail :size="16" class="shrink-0" /> lab.konstruksi@riau.go.id</a></li>
+              <li><a :href="`mailto:${EMAIL}`" class="flex items-center gap-2 break-all font-semibold text-hijau-900 hover:underline"><Mail :size="16" class="shrink-0" /> {{ EMAIL }}</a></li>
             </ul>
             <a
               href="https://wa.me/628117672244?text=Selamat%20pagi%2C%20saya%20ingin%20bertanya%20tentang%20layanan%20LABKONIS."
@@ -121,6 +121,7 @@ import { Link, useForm } from '@inertiajs/vue3';
 import GuestLayout from '@/Layouts/GuestLayout.vue';
 import KepalaHalaman from '@/Components/KepalaHalaman.vue';
 import { Clock, Mail, MapPin, MessageCircle, Phone, Send } from '@lucide/vue';
+import { EMAIL, JAM_LAYANAN } from '@/data/kontak';
 
 const props = defineProps({
   submissionToken: { type: String, required: true },
@@ -139,9 +140,5 @@ const form = useForm({
 
 const kirim = () => form.post('/kontak', { preserveScroll: true });
 
-const jam = [
-  { hari: 'Senin – Kamis', waktu: '07.30 – 16.00' },
-  { hari: 'Jumat', waktu: '07.30 – 16.30' },
-  { hari: 'Sabtu – Minggu', waktu: 'Tutup', tutup: true },
-];
+const jam = JAM_LAYANAN;
 </script>

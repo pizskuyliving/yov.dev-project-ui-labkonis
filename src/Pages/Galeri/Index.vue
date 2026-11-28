@@ -94,7 +94,7 @@
               class="min-h-11 min-w-11 rounded-full border-2 px-4 text-sm font-bold transition-colors"
               :class="l.active ? 'border-hijau-800 bg-hijau-800 text-white' : 'border-garis bg-white text-tinta-soft hover:border-hijau-700'"
               :aria-current="l.active ? 'page' : undefined"
-              @click="muat({ page: l.page })"
+              @click="muat({ page: halamanDari(l.url) })"
             >
               {{ labelHalaman(l.label) }}
             </button>
@@ -160,6 +160,9 @@ const gagal = reactive({});
 const muat = (extra = { page: 1 }) => {
   router.get('/galeri', { cari: cari.value, jenis: jenis.value, ...extra }, { preserveState: true, preserveScroll: true });
 };
+
+// Nomor halaman diambil dari url tautan: tidak semua versi Laravel mengirim kolom `page`.
+const halamanDari = (url) => new URL(url, window.location.origin).searchParams.get('page');
 
 const pilihJenis = (nilai) => {
   jenis.value = nilai;

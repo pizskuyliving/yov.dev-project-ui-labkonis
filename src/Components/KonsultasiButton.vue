@@ -81,6 +81,7 @@ import { Mail, MessageCircle, Phone } from '@lucide/vue';
 
 const NOMOR_WA = '628117672244';
 const TELEPON = '+628117672244';
+// Email dan jam di footer/Konsultasi mengikuti situs klien (berbeda dari halaman Kontak).
 const EMAIL = 'lab_pu_riau@yahoo.com';
 
 const pesan = encodeURIComponent(

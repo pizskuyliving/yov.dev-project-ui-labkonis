@@ -484,6 +484,7 @@ import GuestLayout from '@/Layouts/GuestLayout.vue';
 import CountUp from '@/Components/CountUp.vue';
 import StrukturOrganisasi from '@/Components/StrukturOrganisasi.vue';
 import { scrollToTarget } from '@/smooth-scroll';
+import { pilihKredensial } from '@/kredensial';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -523,24 +524,7 @@ const fotoSekilas = computed(() => {
 });
 
 
-/**
- * Kredensial publik hanya dua: akreditasi KAN dan registrasi KLHK.
- * Lampiran serta suplemen KAN digabung sebagai dokumen pendukung kartu KAN.
- */
-const kredensial = computed(() => {
-  const kan = props.sertifikat.find(
-    (s) => s.jenis === 'KAN' && !/lampiran|suplemen/i.test(s.nama),
-  );
-
-  const klhk = props.sertifikat.find((s) => s.jenis === 'KLHK');
-
-  const pendukung = props.sertifikat.filter((s) => /lampiran|suplemen/i.test(s.nama));
-
-  return [
-    kan ? { ...kan, pendukung } : null,
-    klhk,
-  ].filter(Boolean);
-});
+const kredensial = computed(() => pilihKredensial(props.sertifikat));
 
 /** Dokumentasi yang tampil di bagian bawah halaman. */
 const galeriTampil = computed(() => props.galeri.slice(0, 4));

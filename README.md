@@ -124,7 +124,9 @@ dan komponen kepala halaman bersama `src/Components/KepalaHalaman.vue` (remah ro
 
 Bagian alur di Beranda kini memakai `src/Components/AlurGarisWaktu.vue` (ringkasan garis waktu berkode: ikon + judul tahap, urutan 1–4 → Jalur A atau B → 5–9; rincian tetap di /panduan/alur) menggantikan gambar `alur-pelayanan-isometrik.png`.
 
-Juga ikut ditempel: `src/Components/AlurGarisWaktu.vue`, `src/Components/KepalaHalaman.vue` dan kelas formulir baru di `src/styles.css`
+Juga ikut ditempel: `src/data/kontak.js` (email dan jam layanan halaman Kontak, serta nomor KAN untuk footer; footer/Konsultasi tetap memakai email dan jam seperti situs klien),
+`src/kredensial.js` (aturan pilih kredensial KAN + KLHK untuk Beranda dan Profil),
+`src/Components/AlurGarisWaktu.vue`, `src/Components/KepalaHalaman.vue` dan kelas formulir baru di `src/styles.css`
 (`label-form`, `input-form`, `petunjuk-form`, `galat-form`, bagian PORTAL PUBLIK).
 Tautan "Tarif Layanan" di Profil kini menuju `/layanan#tarif` karena Beranda tidak punya bagian `#tarif`.
 
