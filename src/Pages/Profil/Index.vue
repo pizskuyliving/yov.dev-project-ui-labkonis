@@ -123,14 +123,8 @@
     <section id="sambutan" class="seksi scroll-mt-28">
       <div class="wrap grid gap-10 lg:grid-cols-[300px_1fr] lg:gap-14">
         <aside class="mx-auto w-full max-w-[300px]">
-          <div class="relative rounded-t-[150px] border-[3px] border-emas-500 bg-gading p-3">
-            <span class="absolute -top-[26px] left-1/2 z-10 grid size-[52px] -translate-x-1/2 place-items-center rounded-full border-[3px] border-emas-500 bg-white shadow-lembut">
-              <img src="/images/portal/labkonis-lambang.png" alt="" width="314" height="320" class="size-8 object-contain" />
-            </span>
-            <div class="aspect-[4/5] overflow-hidden rounded-t-[138px] bg-white">
-              <img src="/images/portal/kepala-dinas.png" alt="ZULFAHMI, ST., MT" width="227" height="344" class="size-full object-cover object-top" />
-            </div>
-          </div>
+          <!-- Foto tanpa bingkai (permintaan); latar foto putih menyatu dengan halaman -->
+          <img src="/images/portal/kepala-dinas.png" alt="ZULFAHMI, ST., MT" width="227" height="344" class="mx-auto block h-auto w-full max-w-[260px]" />
           <p class="eyebrow mt-5">Penanggung Jawab</p>
           <p class="mt-1 text-sm text-tinta-soft">
             Plt. Kepala Dinas Pekerjaan Umum, Penataan Ruang, Perumahan,
