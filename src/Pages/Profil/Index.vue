@@ -124,7 +124,7 @@
       <div class="wrap grid gap-10 lg:grid-cols-[300px_1fr] lg:gap-14">
         <aside class="mx-auto w-full max-w-[300px]">
           <!-- Foto tanpa bingkai (permintaan); latar foto putih menyatu dengan halaman -->
-          <img src="/images/portal/kepala-dinas.png" alt="ZULFAHMI, ST., MT" width="227" height="344" class="mx-auto block h-auto w-full max-w-[260px]" />
+          <img src="/images/portal/kepala-dinas.png" alt="ZULFAHMI, ST., MT" width="227" height="336" class="mx-auto block h-auto w-full max-w-[260px]" />
           <p class="eyebrow mt-5">Penanggung Jawab</p>
           <p class="mt-1 text-sm text-tinta-soft">
             Plt. Kepala Dinas Pekerjaan Umum, Penataan Ruang, Perumahan,
